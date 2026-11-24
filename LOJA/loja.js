@@ -209,16 +209,19 @@ function abrirAba(tipo, event) {
   if (tipo === 'livros') {
     document.querySelector('.filtros-livros').classList.add('ativo');
     document.querySelector('.conteudo-livros').classList.add('ativa');
+    filtrarLivros('infantil');
   }
 
   if (tipo === 'fardamentos') {
     document.querySelector('.filtros-fardamentos').classList.add('ativo');
     document.querySelector('.conteudo-fardamentos').classList.add('ativa');
+    filtrarFardamento('infantil');
   }
 
   if (tipo === 'lista-materiais') {
     document.querySelector('.filtros-lista').classList.add('ativo');
     document.querySelector('.conteudo-listas').classList.add('ativa');
+    filtrarListas('infantil');
   }
 }
 
@@ -256,41 +259,68 @@ document.addEventListener('keydown', function(e) {
 // ================= LISTAS =================
 
 const listas = [
-  { nome: "Lista Maternal II", categoria: "infantil", img: "list/lista_1_ano.png", arquivo: "listas/maternal2.pdf" },
-  { nome: "Lista Maternal III", categoria: "infantil", img: "list/lista_2_ano.png", arquivo: "listas/maternal3.pdf" },
-  { nome: "Lista Infantil I", categoria: "infantil", img: "list/lista_4_ano.png", arquivo: "..//pdf/listajardimI.pdf" },
-  { nome: "Lista Infantil II", categoria: "infantil", img: "list/lista_5_ano.png", arquivo: ".//pdf/listajardimII.pdf" },
+  { nome: "Lista Maternal II", categoria: "infantil", sigla: "M2", rotulo: "Maternal II", arquivo: "listas/maternal2.pdf" },
+  { nome: "Lista Maternal III", categoria: "infantil", sigla: "M3", rotulo: "Maternal III", arquivo: "listas/maternal3.pdf" },
+  { nome: "Lista Infantil I", categoria: "infantil", sigla: "I1", rotulo: "Infantil I", arquivo: "..//pdf/listajardimI.pdf" },
+  { nome: "Lista Infantil II", categoria: "infantil", sigla: "I2", rotulo: "Infantil II", arquivo: ".//pdf/listajardimII.pdf" },
 
-  { nome: "Lista 1º Ano", categoria: "fund1", img: "list/lista_5_ano.png", arquivo: "listas/1ano.pdf" },
-  { nome: "Lista 2º Ano", categoria: "fund1", img: "list/lista_4_ano.png", arquivo: "listas/2ano.pdf" },
-  { nome: "Lista 3º Ano", categoria: "fund1", img: "list/lista_3_ano.png", arquivo: "listas/3ano.pdf" },
-  { nome: "Lista 4º Ano", categoria: "fund1", img: "list/lista_2_ano.png", arquivo: "listas/4ano.pdf" },
-  { nome: "Lista 5º Ano", categoria: "fund1", img: "list/lista_1_ano.png", arquivo: "listas/5ano.pdf" },
+  { nome: "Lista 1º Ano", categoria: "fund1", sigla: "1º", rotulo: "1º Ano", arquivo: "listas/1ano.pdf" },
+  { nome: "Lista 2º Ano", categoria: "fund1", sigla: "2º", rotulo: "2º Ano", arquivo: "listas/2ano.pdf" },
+  { nome: "Lista 3º Ano", categoria: "fund1", sigla: "3º", rotulo: "3º Ano", arquivo: "listas/3ano.pdf" },
+  { nome: "Lista 4º Ano", categoria: "fund1", sigla: "4º", rotulo: "4º Ano", arquivo: "listas/4ano.pdf" },
+  { nome: "Lista 5º Ano", categoria: "fund1", sigla: "5º", rotulo: "5º Ano", arquivo: "listas/5ano.pdf" },
 
-  { nome: "Lista 6º Ano", categoria: "fund2", img: "list/lista_1_ano.png", arquivo: "listas/6ano.pdf" },
-  { nome: "Lista 7º Ano", categoria: "fund2", img: "list/lista_2_ano.png", arquivo: "listas/7ano.pdf" },
-  { nome: "Lista 8º Ano", categoria: "fund2", img: "list/lista_3_ano.png", arquivo: "listas/8ano.pdf" },
-  { nome: "Lista 9º Ano", categoria: "fund2", img: "list/lista_4_ano.png", arquivo: "listas/9ano.pdf" }
+  { nome: "Lista 6º Ano", categoria: "fund2", sigla: "6º", rotulo: "6º Ano", arquivo: "listas/6ano.pdf" },
+  { nome: "Lista 7º Ano", categoria: "fund2", sigla: "7º", rotulo: "7º Ano", arquivo: "listas/7ano.pdf" },
+  { nome: "Lista 8º Ano", categoria: "fund2", sigla: "8º", rotulo: "8º Ano", arquivo: "listas/8ano.pdf" },
+  { nome: "Lista 9º Ano", categoria: "fund2", sigla: "9º", rotulo: "9º Ano", arquivo: "listas/9ano.pdf" }
 ];
+
+function marcarFiltroAtivo(seletor, categoria){
+  const mapa = ['infantil', 'fund1', 'fund2'];
+  document.querySelectorAll(seletor + ' button').forEach((btn, i) => {
+    btn.classList.toggle('filtro-ativo', mapa[i] === categoria);
+  });
+}
 
 function mostrarListas(lista){
   const grid = document.getElementById('gridListas');
   grid.innerHTML = '';
 
+  if(!lista.length){
+    grid.innerHTML = `<div class="card-vazio">Nenhuma lista encontrada para este nível.</div>`;
+    return;
+  }
+
   lista.forEach(item=>{
     grid.innerHTML += `
       <div class="cardlista">
-        <img src="${item.img}" alt="${item.nome}">
-        <h3>${item.nome}</h3>
-        <a href="${item.arquivo}" download class="btn-download">
-          Baixar Lista
-        </a>
+        <div class="card-media lista-capa lista-capa--${item.categoria}" aria-hidden="true">
+          <div class="lista-capa-stack"></div>
+          <div class="lista-capa-sheet">
+            <span class="lista-capa-pdf" title="PDF">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+              <em>PDF</em>
+            </span>
+          </div>
+        </div>
+        <div class="card-corpo">
+          <h3>${item.nome}</h3>
+          <small>Material escolar em PDF</small>
+        </div>
+        <div class="card-acoes">
+          <a href="${item.arquivo}" download class="btn-download">Baixar Lista</a>
+        </div>
       </div>
     `;
   });
 }
 
 function filtrarListas(categoria){
+  marcarFiltroAtivo('.filtros-lista', categoria);
   const filtrados = listas.filter(item => item.categoria === categoria);
   mostrarListas(filtrados);
 }
@@ -326,17 +356,26 @@ function mostrarLivros(lista){
   const grid = document.getElementById('gridLivros');
   grid.innerHTML = '';
 
+  if(!lista.length){
+    grid.innerHTML = `<div class="card-vazio">Nenhum livro encontrado para este nível.</div>`;
+    return;
+  }
+
   lista.forEach(item=>{
     grid.innerHTML += `
       <div class="cardlivros">
-        <img src="${item.img}">
-        <h3>${item.nome}</h3>
-        <p>${formatarPreco(item.preco)}</p>
-
-        <input type="number" min="1" value="1" class="qtd">
-
-       <button class="btn-add" onclick="addLivro(this)">  Comprar</button>
-
+        <div class="card-media">
+          <img src="${item.img}" alt="${item.nome.trim()}">
+        </div>
+        <div class="card-corpo">
+          <h3>${item.nome.trim()}</h3>
+          <small>Kit didático</small>
+          <p class="preco">${formatarPreco(item.preco)}</p>
+        </div>
+        <div class="card-acoes">
+          <input type="number" min="1" value="1" class="qtd" aria-label="Quantidade">
+          <button class="btn-add" type="button" onclick="addLivro(this)">Comprar</button>
+        </div>
       </div>
     `;
   });
@@ -374,11 +413,9 @@ function addLivro(botao){
 }
 
 function filtrarLivros(categoria) {
-
+  marcarFiltroAtivo('.filtros-livros', categoria);
   const lista = Object.values(livros);
-
   const filtrados = lista.filter(item => item.categoria === categoria);
-
   mostrarLivros(filtrados);
 }
 
@@ -458,6 +495,11 @@ function mostrarFardamentos(lista){
   const grid = document.getElementById('gridFardamentos');
   grid.innerHTML = '';
 
+  if(!lista.length){
+    grid.innerHTML = `<div class="card-vazio">Nenhum fardamento encontrado para este nível.</div>`;
+    return;
+  }
+
   lista.forEach((item)=>{
 
     let opcoes = '';
@@ -478,19 +520,21 @@ function mostrarFardamentos(lista){
 
     grid.innerHTML += `
       <div class="cardfardamento">
-        <img src="${item.img}">
-        <h3>${item.tipo}</h3>
-
-        <select data-precos='${JSON.stringify(item.precos)}' onchange="atualizarPreco(this)">
-          <option value="">Selecione</option>
-          ${opcoes}
-        </select>
-
-        <p class="preco">Selecione o tamanho</p>
-
-        <button class="btn-add" onclick="addFardamento(this)">
-          Comprar
-        </button>
+        <div class="card-media">
+          <img src="${item.img}" alt="${item.tipo}">
+        </div>
+        <div class="card-corpo">
+          <h3>${item.tipo}</h3>
+          <small>Peça avulsa</small>
+        </div>
+        <div class="card-acoes">
+          <select data-precos='${JSON.stringify(item.precos)}' onchange="atualizarPreco(this)">
+            <option value="">Tamanho</option>
+            ${opcoes}
+          </select>
+          <p class="preco">Selecione o tamanho</p>
+          <button class="btn-add" type="button" onclick="addFardamento(this)">Comprar</button>
+        </div>
       </div>
     `;
   });
@@ -500,12 +544,16 @@ function mostrarFardamentos(lista){
 // ================= ATUALIZAR PREÇO =================
 function atualizarPreco(select){
   const tamanho = select.value;
-
   const precos = JSON.parse(select.dataset.precos);
   const preco = precos[tamanho];
+  const alvo = select.closest('.cardfardamento').querySelector('.preco');
 
-  select.parentElement.querySelector('.preco').innerText =
-    formatarPreco(preco);
+  if(!tamanho || preco == null){
+    alvo.innerText = 'Selecione o tamanho';
+    return;
+  }
+
+  alvo.innerText = formatarPreco(preco);
 }
 
 
@@ -542,6 +590,7 @@ function addFardamento(botao){
 
 // ================= FILTRO =================
 function filtrarFardamento(categoria) {
+  marcarFiltroAtivo('.filtros-fardamentos', categoria);
   const filtrados = fardamentos.filter(item => item.categoria === categoria);
   mostrarFardamentos(filtrados);
 }
@@ -644,7 +693,7 @@ function atualizarCarrinho(){
     total += item.preco * item.qtd;
   });
 
-totalCarrinhoDiv.innerHTML = `Total: <span style="color:red;">${formatarPreco(total)}</span>`;
+totalCarrinhoDiv.innerHTML = `Total: <span>${formatarPreco(total)}</span>`;
   atualizarContador();
 }
 
@@ -862,22 +911,21 @@ function mostrarKits(lista){
     grid.innerHTML += `
     <div class="cardkit ${item.maisVendido ? 'destaque' : ''}">
       ${tagMaisVendido}
-
-      <img src="${item.img}">
-      <h3>${item.nome}</h3>
-
-      <small class="descricao">${item.descricao}</small>
-
-      <select data-precos='${JSON.stringify(item.precos)}' onchange="atualizarPrecoKit(this)">
-        <option value="">Tamanho</option>
-        ${opcoes}
-      </select>
-
-      <p class="preco">Selecione o tamanho</p>
-
-      <button class="btn-add" onclick="addKit(this)">
-        Comprar Kit
-      </button>
+      <div class="card-media">
+        <img src="${item.img}" alt="">
+      </div>
+      <div class="card-corpo">
+        <h3>${item.nome}</h3>
+        <small class="descricao">${item.descricao}</small>
+      </div>
+      <div class="card-acoes">
+        <select data-precos='${JSON.stringify(item.precos)}' onchange="atualizarPrecoKit(this)">
+          <option value="">Tamanho</option>
+          ${opcoes}
+        </select>
+        <p class="preco">Selecione o tamanho</p>
+        <button class="btn-add" type="button" onclick="addKit(this)">Comprar Kit</button>
+      </div>
     </div>
     `;
   });
@@ -887,11 +935,14 @@ function atualizarPrecoKit(select){
   const tamanho = select.value;
   const precos = JSON.parse(select.dataset.precos);
   const preco = precos[tamanho];
+  const alvo = select.closest('.cardkit').querySelector('.preco');
 
-  if(preco){
-    select.parentElement.querySelector('.preco').innerText =
-      formatarPreco(preco);
+  if(!tamanho || preco == null){
+    alvo.innerText = 'Selecione o tamanho';
+    return;
   }
+
+  alvo.innerText = formatarPreco(preco);
 }
 
 function addKit(botao){

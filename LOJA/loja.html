@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="loja.css?v=20260903v" />
+  <link rel="stylesheet" href="loja.css?v=20261122pdfcenter" />
 </head>
 <body>
   <header>
@@ -46,6 +46,7 @@
       <a href="../index.html"><i class="nav-icon fas fa-home"></i> Início</a>
       <a href="../index.html#galeria"><i class="nav-icon fa-solid fa-camera"></i> Momentos</a>
       <a href="../index.html#projetos"><i class="nav-icon fa-solid fa-diagram-project"></i> Projetos</a>
+      <a href="../index.html#espacos"><i class="nav-icon fa-solid fa-school"></i> Espaços</a>
       <a href="../index.html#sobre"><i class="nav-icon fas fa-user"></i> Sobre</a>
       <a href="../index.html#contato"><i class="nav-icon fas fa-envelope"></i> Contato</a>
       <a href="loja.html" class="btn-loja-nav"><i class="nav-icon fas fa-store"></i> Loja</a>
@@ -60,29 +61,48 @@
   <main class="container">
     <div class="layout-loja">
       <aside class="menu-lateral">
-        <p class="loja-kicker">LOJA DO ALUNO</p>
-        <p class="loja-intro">Escolha o kit ou filtre por nível. <span class="loja-intro-whats">O pedido é finalizado no WhatsApp.</span></p>
-
-        <button class="aba-btn" type="button" onclick="abrirAba('livros', event)">Livros</button>
-        <div class="filtros filtros-livros">
-          <button type="button" onclick="filtrarLivros('infantil')">Infantil</button>
-          <button type="button" onclick="filtrarLivros('fund1')">Fundamental I</button>
-          <button type="button" onclick="filtrarLivros('fund2')">Fundamental II</button>
+        <div class="loja-cabecalho">
+          <div class="loja-titulo-linha">
+            <i class="fas fa-store loja-icone" aria-hidden="true"></i>
+            <p class="loja-kicker">Loja do aluno</p>
+          </div>
+          <p class="loja-intro">Escolha o kit ou filtre por nível. Pedido no WhatsApp.</p>
         </div>
 
-        <button class="aba-btn" type="button" onclick="abrirAba('fardamentos', event)">Fardamentos</button>
-        <div class="filtros filtros-fardamentos">
-          <button type="button" onclick="filtrarFardamento('infantil')">Infantil</button>
-          <button type="button" onclick="filtrarFardamento('fund1')">Fundamental I</button>
-          <button type="button" onclick="filtrarFardamento('fund2')">Fundamental II</button>
-        </div>
+        <nav class="loja-nav" aria-label="Categorias da loja">
+          <button class="aba-btn" type="button" onclick="abrirAba('livros', event)">
+            <i class="fas fa-book" aria-hidden="true"></i>
+            <span>Livros</span>
+            <i class="fas fa-chevron-right aba-seta" aria-hidden="true"></i>
+          </button>
+          <div class="filtros filtros-livros">
+            <button type="button" onclick="filtrarLivros('infantil')">Infantil</button>
+            <button type="button" onclick="filtrarLivros('fund1')">Fundamental I</button>
+            <button type="button" onclick="filtrarLivros('fund2')">Fundamental II</button>
+          </div>
 
-        <button class="aba-btn" type="button" onclick="abrirAba('lista-materiais', event)">Lista Livraria</button>
-        <div class="filtros filtros-lista">
-          <button type="button" onclick="filtrarListas('infantil')">Infantil</button>
-          <button type="button" onclick="filtrarListas('fund1')">Fundamental I</button>
-          <button type="button" onclick="filtrarListas('fund2')">Fundamental II</button>
-        </div>
+          <button class="aba-btn" type="button" onclick="abrirAba('fardamentos', event)">
+            <i class="fas fa-shirt" aria-hidden="true"></i>
+            <span>Fardamentos</span>
+            <i class="fas fa-chevron-right aba-seta" aria-hidden="true"></i>
+          </button>
+          <div class="filtros filtros-fardamentos">
+            <button type="button" onclick="filtrarFardamento('infantil')">Infantil</button>
+            <button type="button" onclick="filtrarFardamento('fund1')">Fundamental I</button>
+            <button type="button" onclick="filtrarFardamento('fund2')">Fundamental II</button>
+          </div>
+
+          <button class="aba-btn" type="button" onclick="abrirAba('lista-materiais', event)">
+            <i class="fas fa-file-lines" aria-hidden="true"></i>
+            <span>Lista Livraria</span>
+            <i class="fas fa-chevron-right aba-seta" aria-hidden="true"></i>
+          </button>
+          <div class="filtros filtros-lista">
+            <button type="button" onclick="filtrarListas('infantil')">Infantil</button>
+            <button type="button" onclick="filtrarListas('fund1')">Fundamental I</button>
+            <button type="button" onclick="filtrarListas('fund2')">Fundamental II</button>
+          </div>
+        </nav>
       </aside>
 
       <div class="conteudo-direita">
@@ -126,6 +146,6 @@
     <p>As vendas são concluídas pelo WhatsApp. O pedido e o pagamento são combinados nesse canal.</p>
   </footer>
 
-  <script src="loja.js?v=20260903tactel"></script>
+  <script src="loja.js?v=20261122listapdf"></script>
 </body>
 </html>

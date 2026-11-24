@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20260914semlibras" />
+  <link rel="stylesheet" href="styles.css?v=20261122heroround" />
 </head>
 
 <body class="loading">
@@ -44,6 +44,7 @@
       <a href="#"><i class="nav-icon fas fa-home"></i> Início</a>
       <a href="#galeria"><i class="nav-icon fa-solid fa-camera"></i> Momentos</a>
       <a href="#projetos"><i class="nav-icon fa-solid fa-diagram-project"></i> Projetos</a>
+      <a href="#espacos"><i class="nav-icon fa-solid fa-school"></i> Espaços</a>
       <a href="#sobre"><i class="nav-icon fas fa-user"></i> Sobre</a>
       <a href="#contato"><i class="nav-icon fas fa-envelope"></i> Contato</a>
       <a href="LOJA/loja.html"><i class="nav-icon fas fa-store"></i> Nossa Loja</a>
@@ -58,10 +59,14 @@
         <div class="selo-acima-titulo">
           <div class="selo-matriculas">
             <div class="icone-selo" aria-hidden="true">
-              <i class="fa-solid fa-graduation-cap"></i>
+              <svg viewBox="0 0 64 64" fill="none">
+                <path fill="currentColor" d="M32 8 4 22.5 32 37l22-11.6V42h6V22.5L32 8z"/>
+                <path fill="currentColor" d="M16 31.2V41c0 6.4 7.2 11 16 11s16-4.6 16-11V31.2L32 39.6 16 31.2z"/>
+                <circle cx="50" cy="46" r="3.2" fill="currentColor"/>
+              </svg>
             </div>
             <div class="selo-matriculas-inner">
-              <span class="selo-embreve">Em breve</span>
+              <span class="selo-embreve">Aberta as </span>
               <span class="selo-titulo">Matrículas 2027</span>
               <span class="selo-vagas">Fique atento às vagas são limitadas</span>
             </div>
@@ -131,9 +136,9 @@
     </div>
     <div class="overlay"></div>
     <div class="hero-content">
+      <a href="https://wa.me/5581994212337" class="btn-hero">Agende uma Visita</a>
       <h1>Educação Cristã com Excelência</h1>
       <p>Formando cidadãos preparados para o futuro, com conhecimento, fé e valores sólidos.</p>
-      <a href="https://wa.me/5581994212337" class="btn-hero">Agende uma Visita</a>
     </div>
   </section>
 
@@ -228,7 +233,7 @@
   </section>
 
   <section class="depoimentos">
-    <h2>Veja o que nossos<br>clientes estão dizendo!</h2>
+    <h2>Veja o que nossos clientes estão dizendo!</h2>
     <div class="depoimentos-wrapper">
       <div class="depoimentos-track">
         <div class="depoimentos-page">
@@ -346,19 +351,19 @@
     </div>
 
     <div class="botoes-projeto">
-      <button class="btn-projeto" type="button" onclick="mostrarCard(1)"><div class="icone-projeto">✓</div><span>Crescendo com Cristo</span></button>
-      <button class="btn-projeto" type="button" onclick="mostrarCard(2)"><div class="icone-projeto">✓</div><span>Pequeno Emprendedor </span></button>
-      <button class="btn-projeto" type="button" onclick="mostrarCard(3)"><div class="icone-projeto">✓</div><span>Família Empreendedora</span></button>
-      <button class="btn-projeto" type="button" onclick="mostrarCard(4)"><div class="icone-projeto">✓</div><span>5 Destinos, uma só língua</span></button>
-      <button class="btn-projeto" type="button" onclick="mostrarCard(5)"><div class="icone-projeto">✓</div><span>Alimentação Saúdavel</span></button>
-      <button class="btn-projeto" type="button" onclick="mostrarCard(6)"><div class="icone-projeto">✓</div><span>Inclusão</span></button>
-      <button class="btn-projeto" type="button" onclick="mostrarCard(7)"><div class="icone-projeto">✓</div><span>Emoções</span></button>
-      <button class="btn-projeto" type="button" onclick="mostrarCard(8)"><div class="icone-projeto">✓</div><span>Bullying</span></button>
+      <button class="btn-projeto" type="button" onclick="mostrarCard(1)" aria-label="Crescendo com Cristo"><img src="projetos/capas/1.jpg?v=branco" alt="" /></button>
+      <button class="btn-projeto" type="button" onclick="mostrarCard(2)" aria-label="Pequeno Empreendedor"><img src="projetos/capas/2.jpg?v=branco" alt="" /></button>
+      <button class="btn-projeto" type="button" onclick="mostrarCard(3)" aria-label="Família Empreendedora"><img src="projetos/capas/3.jpg?v=branco" alt="" /></button>
+      <button class="btn-projeto" type="button" onclick="mostrarCard(4)" aria-label="5 Destinos, uma só língua"><img src="projetos/capas/4.jpg?v=branco" alt="" /></button>
+      <button class="btn-projeto" type="button" onclick="mostrarCard(5)" aria-label="Alimentação Saudável"><img src="projetos/capas/5.jpg?v=branco" alt="" /></button>
+      <button class="btn-projeto" type="button" onclick="mostrarCard(6)" aria-label="Inclusão"><img src="projetos/capas/6.jpg?v=branco" alt="" /></button>
+      <button class="btn-projeto" type="button" onclick="mostrarCard(7)" aria-label="Emoções"><img src="projetos/capas/7.jpg?v=branco" alt="" /></button>
+      <button class="btn-projeto" type="button" onclick="mostrarCard(8)" aria-label="Bullying"><img src="projetos/capas/8.jpg?v=branco" alt="" /></button>
     </div>
 
     <div class="cards">
       <div class="card" id="card1">
-        <img src="projetos/card_1.JPG" alt="Projeto Crescendo com Cristo" />
+        <img src="projetos/capas/1.jpg?v=branco" alt="Projeto Crescendo com Cristo" />
         <div class="card-content">
           <span>“Provem e vejam como o SENHOR é bom.” Salmos 34:8</span>
           <h3>Crescendo com Cristo</h3>
@@ -369,7 +374,7 @@
       </div>
 
       <div class="card" id="card2">
-        <img src="projetos/card_3.JPG" alt="Projeto Pequeno Emprendedor" />
+        <img src="projetos/capas/2.jpg?v=branco" alt="Projeto Pequeno Emprendedor" />
         <div class="card-content">
           <span>“Cada um exerça o dom que recebeu para servir aos outros.” 1 Pedro 4:10</span>
           <h3>Pequeno Emprendedor</h3>
@@ -380,7 +385,7 @@
       </div>
 
       <div class="card" id="card3">
-        <img src="projetos/card_4.JPG" alt="Projeto Família Empreendedora" />
+        <img src="projetos/capas/3.jpg?v=branco" alt="Projeto Família Empreendedora" />
         <div class="card-content">
           <span>“Cada um exerça o dom que recebeu para servir aos outros.”1 Pedro 4:10</span>
           <h3>Família Empreendedora</h3>
@@ -391,7 +396,7 @@
       </div>
 
       <div class="card" id="card4">
-        <img src="projetos/card_5.JPG" alt="Projeto 5 Destinos, uma só língua" />
+        <img src="projetos/capas/4.jpg?v=branco" alt="Projeto 5 Destinos, uma só língua" />
         <div class="card-content">
           <span>“De uma só boca e de um só coração, glorifiquem a Deus. ”Romanos 15:65</span>
           <h3>5 Destinos, uma só língua</h3>
@@ -402,7 +407,7 @@
       </div>
 
       <div class="card" id="card5">
-        <img src="projetos/card_2.JPG" alt="Projeto Alimentação Saudável" />
+        <img src="projetos/capas/5.jpg?v=branco" alt="Projeto Alimentação Saudável" />
         <div class="card-content">
           <span>“Portanto, quer comais, quer bebais, ou façais qualquer outra coisa, fazei
             tudo para a glória de Deus.” 1 Coríntios 10:31</span>
@@ -414,7 +419,7 @@
       </div>
 
       <div class="card" id="card6">
-        <img src="projetos/card_6.JPG" alt="Projeto Inclusão" />
+        <img src="projetos/capas/6.jpg?v=branco" alt="Projeto Inclusão" />
         <div class="card-content">
           <span>“Eu te louvo porque me fizeste de modo especial e admirável. Tuas obras são maravilhosas, e dissotenho plena certeza.”
             Salmos 139:14</span>
@@ -426,7 +431,7 @@
       </div>
 
       <div class="card" id="card7">
-        <img src="projetos/card_7.JPG" alt="Projeto Emoções" />
+        <img src="projetos/capas/7.jpg?v=branco" alt="Projeto Emoções" />
         <div class="card-content">
           <span>“Sobre tudo o que se deveguardar, guarda o teucoração, porque dele procedem as fontes davida.”
             Provérbios 4:23</span>
@@ -438,7 +443,7 @@
       </div>
 
       <div class="card" id="card8">
-        <img src="projetos/cad_8.jpeg" alt="Projeto Bullying" />
+        <img src="projetos/capas/8.jpg?v=branco" alt="Projeto Bullying" />
         <div class="card-content">
           <span>“O meu mandamento é este: amem uns aos outros como eu os amei.” João 15:12</span>
           <h3>Bullying</h3>
@@ -447,6 +452,131 @@
           <a href="projetos/Projeto Bullying 2026 .pdf" class="btn-cardp">Saiba mais</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="espacos" id="espacos">
+    <div class="titulo-wrapper">
+      <h2>Nossos Espaços</h2>
+      <div class="linha"></div>
+    </div>
+    <p class="espacos-lead">Ambientes preparados para o aprendizado, o cuidado e a convivência dos nossos alunos.</p>
+
+    <div class="espacos-palco">
+      <div class="espacos-slides" id="espacos-slides">
+        <article class="espaco-slide is-active" data-nome="Quadra">
+          <div class="espaco-copy">
+            <h3>Quadra</h3>
+            <p>É um espaço amplo e dinâmico, destinado à prática de atividades esportivas, recreativas e aos momentos de integração dos nossos alunos.</p>
+            <p>Atualmente, a quadra encontra-se em fase de reformas, com melhorias que proporcionarão ainda mais estrutura, conforto e qualidade para a realização das atividades.</p>
+          </div>
+          <div class="espaco-foto">
+            <img src="espacos/fotos/quadra.webp?v=3" alt="Quadra coberta do Colégio Progressão" />
+          </div>
+        </article>
+        <article class="espaco-slide" data-nome="Sala de Modalidades">
+          <div class="espaco-copy">
+            <h3>Sala de Modalidades</h3>
+            <p>A sala de modalidades é um espaço destinado às atividades complementares, onde acontecem as aulas de musicalização, balé e judô.</p>
+            <p>O ambiente está em fase de finalização, sendo preparado com todo cuidado para oferecer conforto, organização e estrutura adequada para cada modalidade.</p>
+          </div>
+          <div class="espaco-foto">
+            <img src="espacos/fotos/modalidades.webp?v=3" alt="Sala de balé e judô" loading="lazy" />
+          </div>
+        </article>
+        <article class="espaco-slide" data-nome="Espaço Água">
+          <div class="espaco-copy">
+            <h3>Espaço Áqua</h3>
+            <p>Espaço destinado às aulas esportivas de natação, ampliando as possibilidades de desenvolvimento físico e motor dos nossos alunos.</p>
+            <p>O espaço está passando por reformas e adequações para garantir segurança, qualidade e a estrutura necessária para a realização das atividades.</p>
+          </div>
+          <div class="espaco-foto">
+            <img src="espacos/fotos/piscina.webp?v=3" alt="Piscina do Colégio Progressão" loading="lazy" />
+          </div>
+        </article>
+        <article class="espaco-slide" data-nome="Espaço Maker">
+          <div class="espaco-copy">
+            <h3>Espaço Maker</h3>
+            <p>O Espaço Maker é um ambiente colaborativo que estimula a criatividade, a autonomia e a resolução de problemas por meio de experiências práticas.</p>
+            <p>Aqui, os alunos têm a oportunidade de experimentar, criar, construir e aprender fazendo, transformando ideias em projetos e o conhecimento em experiências significativas.</p>
+          </div>
+          <div class="espaco-foto">
+            <img src="espacos/fotos/maker.webp?v=3" alt="Mural e bancada do Espaço Maker" loading="lazy" />
+          </div>
+        </article>
+        <article class="espaco-slide" data-nome="Espaço Ciências">
+          <div class="espaco-copy">
+            <h3>Espaço Ciências</h3>
+            <p>É um ambiente dedicado à investigação, descoberta e experimentação, onde os alunos vivenciam na prática os conhecimentos vistos em sala de aula.</p>
+            <p>Por meio de experiências e atividades investigativas, estimulamos a curiosidade, o pensamento crítico e o interesse pela ciência, formando alunos pesquisadores, criativos e protagonistas.</p>
+          </div>
+          <div class="espaco-foto">
+            <img src="espacos/fotos/ciencias.webp?v=3" alt="Alunas em atividade no Espaço Ciências" loading="lazy" />
+          </div>
+        </article>
+        <article class="espaco-slide" data-nome="Biblioteca">
+          <div class="espaco-copy">
+            <h3>Biblioteca</h3>
+            <p>É um espaço de conhecimento, imaginação e descobertas, onde os alunos ampliam o repertório linguístico e cultural, desenvolvem a leitura e fortalecem a autonomia.</p>
+            <p>Um ambiente acolhedor e organizado, que estimula o hábito da leitura e da pesquisa, contribuindo para a formação de leitores críticos e reflexivos.</p>
+          </div>
+          <div class="espaco-foto">
+            <img src="espacos/fotos/biblioteca.webp?v=3" alt="Estantes e cantinho de leitura da biblioteca" loading="lazy" />
+          </div>
+        </article>
+        <article class="espaco-slide" data-nome="Sala Multifuncional">
+          <div class="espaco-copy">
+            <h3>Sala Multifuncional</h3>
+            <p>É um espaço destinado ao Atendimento Educacional Especializado (AEE), com suporte pedagógico complementar aos alunos que necessitam de acompanhamento específico.</p>
+            <p>Com recursos e estratégias diversificadas, o atendimento considera as necessidades, particularidades e potencialidades de cada estudante, contribuindo para o desenvolvimento, a autonomia e a participação no processo de aprendizagem.</p>
+          </div>
+          <div class="espaco-foto">
+            <img src="espacos/fotos/multifuncional.webp?v=3" alt="Sala de atendimento educacional especializado" loading="lazy" />
+          </div>
+        </article>
+        <article class="espaco-slide" data-nome="Salas de Atendimento">
+          <div class="espaco-copy">
+            <h3>Salas de Atendimento</h3>
+            <p>Em todos os andares há salas destinadas ao atendimento das famílias e dos alunos, com mais organização, privacidade e conforto nos momentos de diálogo.</p>
+            <p>Salas preparadas para reuniões, orientações e acompanhamentos individuais, onde a comunicação acontece de forma clara, acolhedora e construtiva.</p>
+          </div>
+          <div class="espaco-foto">
+            <img src="espacos/fotos/atendimento.webp?v=3" alt="Sala de atendimento às famílias" loading="lazy" />
+          </div>
+        </article>
+        <article class="espaco-slide" data-nome="Recreação">
+          <div class="espaco-copy">
+            <h3>Recreação</h3>
+            <p>É um espaço voltado para os alunos, pensado para proporcionar momentos de alegria, interação e desenvolvimento.</p>
+            <p>Organizado de forma segura e adequada à faixa etária, favorece brincadeiras, socialização e experiências que estimulam a coordenação motora, a criatividade e a autonomia das crianças.</p>
+          </div>
+          <div class="espaco-foto">
+            <img src="espacos/fotos/recreacao.webp?v=3" alt="Brinquedos da área de recreação" loading="lazy" />
+          </div>
+        </article>
+        <article class="espaco-slide" data-nome="Cantina">
+          <div class="espaco-copy">
+            <h3>Cantina</h3>
+            <p>É um espaço que oferece praticidade e apoio à rotina das famílias, contribuindo para um dia escolar mais organizado e tranquilo.</p>
+            <p>A cantina possibilita que os alunos tenham acesso a opções na própria escola, auxiliando as famílias que, na correria do dia a dia, precisam de mais comodidade e praticidade.</p>
+          </div>
+          <div class="espaco-foto">
+            <img src="espacos/fotos/cantina.webp?v=3" alt="Cantina do colégio" loading="lazy" />
+          </div>
+        </article>
+        <div class="espacos-barra" aria-hidden="true"><span></span></div>
+      </div>
+      <button class="espacos-seta espacos-prev" type="button" aria-label="Espaço anterior">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button class="espacos-seta espacos-next" type="button" aria-label="Próximo espaço">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="espacos-rodape">
+      <p class="espacos-nome" id="espacos-nome" aria-live="polite">Quadra</p>
+      <div class="espacos-pontos" id="espacos-pontos" role="tablist" aria-label="Escolher espaço"></div>
     </div>
   </section>
 
@@ -530,9 +660,9 @@
   </section>
 
   <section class="banner-matricula" style="background-color:#062A5E;">
-    <img class="banner-matricula-img" src="seja-progressao.jpg" alt="" width="1500" height="430" />
+    <img class="banner-matricula-alunos" src="alunos-matricula.png?v=4" alt="Alunos do Colégio Progressão" />
     <div class="conteudo">
-      <h1><span class="selo-embreve">Em breve</span>Matrículas 2027</h1>
+      <h1><span class="selo-embreve">Aberta as</span>Matrículas 2027</h1>
       <p>
         Garanta já a vaga do seu filho em uma escola que transforma vidas
         através da educação e dos valores cristãos.
@@ -579,7 +709,8 @@
   </section>
 
   <footer class="rodape">
-    <p>© 2026 Colégio Progressão -  CNPJ: 15.449.910/001-23 - Todos os direitos reservados.</p>
+    <p>© 2026 Colégio Progressão — CNPJ: 15.449.910/001-23. Todos os direitos reservados.</p>
+    <p>Educação Infantil, Fundamental I e Fundamental II — Caruaru / PE</p>
   </footer>
   </div>
 
@@ -668,6 +799,6 @@
     <img id="galeriaModalImg" alt="Foto ampliada da galeria" />
   </div>
 
-  <script src="scripts.js?v=20260914semlibras"></script>
+  <script src="scripts.js?v=20261121efeitos"></script>
 </body>
 </html>

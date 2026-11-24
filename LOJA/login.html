@@ -18,74 +18,221 @@
 body{
   margin:0;
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
-  background-color: #062A5E;
-  background-image: url("fundo.webp");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+  background: #f5f5f7;
   min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:16px;
+  color: #1d1d1f;
 }
 
-.box{
+.tela{
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(340px, 460px) 1fr;
+}
+
+.painel-login{
   position: relative;
-  width: 90%;
-  max-width: 380px;
-  background:#062A5E;
-  padding:36px 24px 28px;
-  border-radius:24px;
-  color:white;
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-  box-shadow: 0 16px 40px rgba(6, 42, 94, 0.25);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 48px 48px;
+  background: #fff;
 }
 
-/* BOTÃO HOME (direita) */
-.fechar-login{
+.painel-login::after{
+  content: "";
   position: absolute;
-  top: 15px;
-  right: 15px;
-  font-size: 20px;
+  top: -25%;
+  right: -70px;
+  width: 100px;
+  height: 150%;
+  background: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.acoes{
+  display: flex;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.fechar-login,
+.voltar-loja{
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f6f7f9;
+  font-size: 15px;
   cursor: pointer;
-  color: #ffffff;
+  color: #062A5E;
   transition: 0.2s;
 }
 
-.fechar-login:hover{
+.fechar-login:hover,
+.voltar-loja:hover{
+  color: #fff;
+  background: #ff7a00;
+}
+
+.kicker{
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: #ff7a00;
-  transform: scale(1.2);
 }
 
-/* BOTÃO LOJA (esquerda) */
-.voltar-loja {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  font-size: 20px;
-  cursor: pointer;
-  color: #ffffff;
-  transition: 0.2s;
-}
-
-.voltar-loja:hover {
-  color: #ff7a00;
-  transform: scale(1.2);
-}
-
-/* LOGO */
-.logo{
-  width:150px;
-  margin:0 auto;
-}
-
-/* TITULO */
 h2{
-  text-align:center;
+  margin: 0;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  color: #062A5E;
+}
+
+.ajuda{
+  margin: 10px 0 0;
+  max-width: 320px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6e6e73;
+}
+
+.link{
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: #6e6e73;
+}
+
+.painel-escola{
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: #062A5E;
+  color: #fff;
+}
+
+.escola-conteudo{
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(600px, calc(100% - min(360px, 40%) + 7px));
+  min-height: 100vh;
+  padding: 64px 32px 64px 136px;
+}
+
+.logo-bloco{
+  position: relative;
+  width: 100%;
+  max-width: 552px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo{
+  display: block;
+  width: min(360px, 86%);
+  margin: 0;
+}
+
+.logo-bloco::after{
+  content: "";
+  display: block;
+  width: min(360px, 86%);
+  height: 3px;
+  margin-top: 19px;
+  border-radius: 999px;
+  background-color: #ff7a00;
+  background-image: linear-gradient(100deg, transparent 0%, rgba(255,255,255,0.25) 40%, #fff 50%, rgba(255,255,255,0.25) 60%, transparent 100%);
+  background-repeat: no-repeat;
+  background-size: 28% 100%;
+  background-position: -32% 0;
+  animation: logo-flash 3.6s ease-in-out infinite;
+}
+
+.escola-texto{
+  width: 100%;
+  max-width: 552px;
+  margin: 26px 0 0;
+  font-size: 19px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.fortes-titulo{
+  margin: 34px 0 17px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ff7a00;
+}
+
+.escola-fortes{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px 34px;
+  max-width: 552px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.escola-fortes li{
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.escola-fortes li::before{
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: #ff7a00;
+  flex: none;
+}
+
+.alunas-wrap{
+  position: absolute;
+  right: max(8px, calc(100% - 980px));
+  bottom: 0;
+  z-index: 1;
+  width: min(360px, 40%);
+  pointer-events: none;
+}
+
+.alunas{
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.42));
+  animation: alunas-sobe 5.6s ease-in-out infinite;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+}
+
+@keyframes alunas-sobe{
+  0%, 100%{ transform: translateY(0); }
+  50%{ transform: translateY(-14px); }
+}
+
+@keyframes logo-flash{
+  0%, 58%{ background-position: -32% 0; }
+  84%, 100%{ background-position: 132% 0; }
 }
 
 /* SEÇÕES */
@@ -99,7 +246,8 @@ h2{
 /* INPUT */
 .input-group{
   position:relative;
-  margin-top:20px;
+  margin-top:28px;
+  max-width: 360px;
 }
 
 .input-group i{
@@ -113,8 +261,16 @@ h2{
   width:100%;
   padding:14px 14px 14px 38px;
   border-radius:12px;
-  border:none;
+  border:1px solid rgba(6, 42, 94, 0.14);
+  background:#fff;
+  color:#1d1d1f;
+  font-family: inherit;
+  font-size: 15px;
   outline:none;
+}
+
+.input-group input:focus{
+  border-color: #ff7a00;
 }
 
 /* LABEL ANIMADA */
@@ -133,7 +289,7 @@ h2{
 .input-group input:not(:placeholder-shown) + label{
   top:-6px;
   font-size:11px;
-  color:#0B3C8C;
+  color:#062A5E;
   background:#fff;
   padding:0 5px;
   border-radius:5px;
@@ -156,19 +312,21 @@ h2{
 }
 
 /* BOTÃO */
-button{
-  width:70%;
-  margin:15px auto 0;
-  padding:14px;
-  border:none;
-  border-radius:980px;
-  background:#ff7a00;
-  color:#fff;
-  font-weight:600;
-  cursor:pointer;
-  display:block;
-  transition:0.2s;
+.painel-login button{
+  width: 100%;
+  max-width: 360px;
+  margin: 18px 0 0;
+  padding: 14px;
+  border: none;
+  border-radius: 980px;
+  background: #ff7a00;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  display: block;
+  transition: 0.2s;
   font-family: inherit;
+  font-size: 15px;
 }
 
 button:hover{
@@ -176,10 +334,6 @@ button:hover{
 }
 
 /* TEXTO */
-.link{
-  text-align:center;
-  margin-top:20px;
-}
 
 .hidden{
   display:none;
@@ -204,35 +358,37 @@ button:hover{
 }
 
 .popup-box{
-  background:white;
-  padding:20px;
-  border-radius:15px;
+  background:#fff;
+  padding:22px 20px 18px;
+  border-radius:18px;
   text-align:center;
   width:90%;
-  max-width:300px; /* 🔥 controla tamanho */
+  max-width:320px;
   animation:fadeIn 0.3s ease;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  box-shadow: 0 18px 44px rgba(6, 42, 94, 0.16);
 }
 
 .popup-box p{
   margin-bottom:15px;
   font-weight:500;
-  color:#333;
+  color:#1d1d1f;
   font-size:14px;
-  line-height:1.4;
-  word-wrap: break-word; /* 🔥 evita quebrar layout */
+  line-height:1.45;
+  word-wrap: break-word;
 }
 
 .popup-box button{
-  background:#0B3C8C;
-  color:white;
+  width: auto;
+  min-width: 120px;
+  margin: 0 auto;
+  background:#ff7a00;
+  color:#fff;
   border:none;
-
-  padding:8px 16px;
-  border-radius:8px;
-
+  padding:10px 22px;
+  border-radius:980px;
   cursor:pointer;
-  font-size:13px;
+  font-size:14px;
+  font-weight: 700;
 }
 
 .popup-box button:hover{
@@ -252,56 +408,84 @@ button:hover{
 }
 
 /* 📱 RESPONSIVO */
-@media (max-width: 480px){
-
-  .box {
-    padding: 25px 15px;
-    gap: 15px;
-    max-width: 309px;
+@media (max-width: 860px){
+  .tela{
+    grid-template-columns: 1fr;
   }
 
-  .logo {
-    width: 120px;
+  .painel-login{
+    min-height: 100vh;
+    padding: 28px 22px 40px;
   }
 
-  h2 {
-    font-size: 18px;
+  .painel-login::after{
+    display: none;
   }
 
-  .input-group input {
-    padding: 12px 12px 12px 35px;
-    font-size: 14px;
+  .painel-escola{
+    min-height: 0;
   }
 
-  button {
-    width: 100%;
-    padding: 12px;
+  .escola-conteudo{
+    width: auto;
+    min-height: 0;
+    padding: 40px 24px 12px;
   }
 
-  .fechar-login,
-  .voltar-loja {
-    font-size: 18px;
-    top: 10px;
+  .logo{
+    width: min(276px, 90%);
+  }
+
+  .escola-fortes{
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .alunas-wrap{
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .alunas{
+    width: 220px;
+    margin: 12px 0 0 auto;
+    animation: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  h2{
+    font-size: 34px;
+  }
+
+  .escola-texto{
+    font-size: 19px;
   }
 }
 
-/* 📱 CELULAR PEQUENO */
-@media (max-width: 360px){
-
-  .box {
-    padding: 20px 10px;
+@media (max-width: 480px){
+  .painel-login{
+    padding: 24px 18px 36px;
   }
 
-  .logo {
-    width: 100px;
+  h2{
+    font-size: 30px;
   }
 
-  h2 {
-    font-size: 16px;
+  .input-group input{
+    padding: 12px 12px 12px 35px;
+    font-size: 14px;
   }
+}
 
-  .input-group input {
-    font-size: 13px;
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -310,25 +494,49 @@ button:hover{
 
 <body>
 
-<div class="box">
+<div class="tela">
+  <section class="painel-login">
+    <div class="acoes">
+      <div class="voltar-loja" onclick="voltarLoja()" role="button" aria-label="Voltar para a loja"><i class="fas fa-store"></i></div>
+      <div class="fechar-login" onclick="voltarHome()" role="button" aria-label="Ir para a página inicial"><i class="fas fa-home"></i></div>
+    </div>
 
-<img src="logo-colegio.webp" class="logo">
+    <div id="loginBox">
+      <p class="kicker">Área do aluno</p>
+      <h2>Login</h2>
+      <p class="ajuda">Entre com a matrícula para acessar a loja da escola.</p>
 
-<!-- LOGIN -->
-<div id="loginBox">
-  <div class="voltar-loja" onclick="voltarLoja()">  <i class="fas fa-store"></i></div>
-   <div class="fechar-login" onclick="voltarHome()"><i class="fas fa-home"></i></div>
-<h2>Login</h2>
+      <div class="input-group">
+        <i class="fa-solid fa-id-card"></i>
+        <input type="text" id="chaveLogin" placeholder=" ">
+        <label>Digite sua matrícula</label>
+      </div>
 
-<div class="input-group">
-<i class="fa-solid fa-id-card"></i>
-  <input type="text" id="chaveLogin" placeholder=" ">
-  <label>Digite sua matrícula</label>
-</div>
+      <button onclick="login()">Entrar</button>
+      <div class="link">Apenas alunos matriculados.</div>
+    </div>
+  </section>
 
-<button onclick="login()">Entrar</button>
-
-<div class="link" >Apenas alunos Matriculados!</div>
+  <aside class="painel-escola">
+    <div class="escola-conteudo">
+      <div class="logo-bloco">
+        <img src="logo-colegio.webp" class="logo" alt="Colégio Progressão">
+      </div>
+      <p class="escola-texto">Formamos cidadãos capazes de aprender e compartilhar conhecimentos, ampliando a visão de mundo com princípios, união, respeito e autorresponsabilidade.</p>
+      <p class="fortes-titulo">Pontos fortes</p>
+      <ul class="escola-fortes">
+        <li>Princípios cristãos</li>
+        <li>Educação de qualidade</li>
+        <li>Ambiente de bem-estar</li>
+        <li>Respeito</li>
+        <li>Responsabilidade</li>
+        <li>União</li>
+      </ul>
+    </div>
+    <div class="alunas-wrap">
+      <img class="alunas" src="alunas-login.png" alt="">
+    </div>
+  </aside>
 </div>
 
 <!-- CADASTRO 
@@ -507,7 +715,7 @@ function login(){
       window.location.href = "loja.html";
     }
     else{
-mostrarPopup(`<span style="color:#0B3C8C;"><strong>Matrícula não localizada.</strong></span><br>
+mostrarPopup(`<span style="color:#062A5E;"><strong>Matrícula não localizada.</strong></span><br>
   <span style="color:#ff7a00;">Confira as informações digitadas...</span>
 `);
       carregando = false;
