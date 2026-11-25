@@ -332,9 +332,33 @@ window.addEventListener("load", () => {
       loader.style.display = "none";
       document.body.classList.remove("loading");
       iniciarRevelar();
+      animarNumeros();
     }, 500);
   }, reduceMotion ? 200 : 900);
 });
+
+function animarNumeros() {
+  if (reduceMotion) return;
+  document.querySelectorAll(".numeros strong").forEach((el) => {
+    const texto = el.textContent.trim();
+    const alvo = parseInt(texto.replace(/\D/g, ""), 10);
+    if (!alvo) return;
+    const prefixo = texto.startsWith("+") ? "+" : "";
+    const sufixo = texto.endsWith("%") ? "%" : "";
+    const milhar = texto.includes(".");
+    const inicio = performance.now();
+    const duracao = 1200;
+    el.textContent = prefixo + "0" + sufixo;
+    function frame(agora) {
+      const t = Math.min(1, (agora - inicio) / duracao);
+      const valor = Math.round(alvo * (1 - Math.pow(1 - t, 3)));
+      const mostrado = milhar ? valor.toLocaleString("pt-BR") : String(valor);
+      el.textContent = prefixo + mostrado + sufixo;
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+}
 
 function iniciarRevelar() {
   const itens = document.querySelectorAll([
@@ -342,6 +366,9 @@ function iniciarRevelar() {
     ".depoimentos h2",
     ".projetos .titulo-wrapper",
     ".btn-projeto",
+    ".espacos .titulo-wrapper",
+    ".espacos-palco",
+    ".espacos-rodape",
     ".titulo-sobre",
     ".card1",
     ".card2",
@@ -433,3 +460,106 @@ function limitarOverscrollIphone() {
 }
 
 limitarOverscrollIphone();
+
+(function iniciarEspacos() {
+  const slides = Array.from(document.querySelectorAll(".espaco-slide"));
+  const palco = document.querySelector(".espacos-palco");
+  const quadro = document.getElementById("espacos-slides");
+  const nome = document.getElementById("espacos-nome");
+  const pontos = document.getElementById("espacos-pontos");
+  const barra = document.querySelector(".espacos-barra");
+  if (!slides.length || !palco || !quadro || !nome || !pontos || !barra) return;
+
+  const INTERVALO = 15000;
+  let indice = 0;
+  let timer = null;
+  let pausado = false;
+
+  slides.forEach((slide, i) => {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "espacos-ponto" + (i === 0 ? " is-active" : "");
+    botao.setAttribute("role", "tab");
+    botao.setAttribute("aria-label", slide.dataset.nome || "Espaço " + (i + 1));
+    botao.addEventListener("click", () => mostrar(i, true));
+    pontos.appendChild(botao);
+  });
+
+  const botoes = Array.from(pontos.children);
+
+  function ajustarProporcao() {
+    quadro.style.width = "";
+    quadro.style.height = "";
+    quadro.style.aspectRatio = "auto";
+  }
+
+  function reiniciarBarra() {
+    barra.classList.remove("is-run");
+    void barra.offsetWidth;
+    if (!pausado && !reduceMotion) barra.classList.add("is-run");
+  }
+
+  function mostrar(i, peloUsuario) {
+    indice = (i + slides.length) % slides.length;
+    slides.forEach((slide, n) => {
+      const ativo = n === indice;
+      slide.classList.toggle("is-active", ativo);
+      slide.setAttribute("aria-hidden", ativo ? "false" : "true");
+    });
+    botoes.forEach((botao, n) => {
+      botao.classList.toggle("is-active", n === indice);
+      botao.setAttribute("aria-selected", n === indice ? "true" : "false");
+    });
+    nome.textContent = slides[indice].dataset.nome || "";
+    ajustarProporcao();
+    reiniciarBarra();
+    if (peloUsuario) agendar();
+  }
+
+  function agendar() {
+    clearInterval(timer);
+    if (pausado || reduceMotion || document.hidden) return;
+    timer = setInterval(() => mostrar(indice + 1, false), INTERVALO);
+  }
+
+  function definirPausa(valor) {
+    if (pausado === valor) return;
+    pausado = valor;
+    if (valor) {
+      clearInterval(timer);
+      barra.classList.remove("is-run");
+      return;
+    }
+    reiniciarBarra();
+    agendar();
+  }
+
+  palco.querySelector(".espacos-prev").addEventListener("click", () => mostrar(indice - 1, true));
+  palco.querySelector(".espacos-next").addEventListener("click", () => mostrar(indice + 1, true));
+
+  palco.addEventListener("mouseenter", () => definirPausa(true));
+  palco.addEventListener("mouseleave", () => definirPausa(false));
+  palco.addEventListener("focusin", () => definirPausa(true));
+  palco.addEventListener("focusout", (e) => {
+    if (!palco.contains(e.relatedTarget)) definirPausa(false);
+  });
+
+  let origemX = null;
+  palco.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button")) return;
+    origemX = e.clientX;
+  });
+  palco.addEventListener("pointerup", (e) => {
+    if (origemX == null) return;
+    const dx = e.clientX - origemX;
+    origemX = null;
+    if (Math.abs(dx) < 48) return;
+    mostrar(indice + (dx < 0 ? 1 : -1), true);
+  });
+  palco.addEventListener("pointercancel", () => { origemX = null; });
+
+  document.addEventListener("visibilitychange", agendar);
+  window.addEventListener("resize", ajustarProporcao);
+  mostrar(0, false);
+  agendar();
+})();
