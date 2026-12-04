@@ -314,7 +314,6 @@ header.scrolled {
   color: #fff !important;
 }
 
-<<<<<<< HEAD
 /* ---------- Abertura: texto + fotos + barra em uma tela ---------- */
 #page-scroll > .abertura {
   width: 100%;
@@ -333,13 +332,6 @@ header.scrolled {
   min-height: 0;
   height: 100%;
   padding: calc(var(--header) + 12px) 36px 20px;
-=======
-/* ---------- Abertura: texto + fotos lado a lado ---------- */
-#page-scroll > .banner-escolar {
-  width: 42%;
-  min-height: 100svh;
-  padding: calc(var(--header) + 36px) 40px 40px;
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
   display: flex;
   align-items: center;
   justify-content: center;
@@ -363,11 +355,7 @@ header.scrolled {
 }
 
 .selo-acima-titulo h3 {
-<<<<<<< HEAD
   margin: 12px auto 10px;
-=======
-  margin: 18px auto 14px;
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -435,11 +423,7 @@ header.scrolled {
 
 .banner-escolar p {
   max-width: 36ch;
-<<<<<<< HEAD
   margin: 0 auto 14px;
-=======
-  margin: 0 auto 22px;
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
   font-size: 16px;
   line-height: 1.55;
   text-align: center;
@@ -452,11 +436,7 @@ header.scrolled {
   gap: 10px 28px;
   width: fit-content;
   max-width: 100%;
-<<<<<<< HEAD
   margin: 0 auto 16px;
-=======
-  margin: 0 auto 26px;
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
 }
 
 .beneficio-item {
@@ -485,11 +465,7 @@ header.scrolled {
   align-items: center;
   justify-content: center;
   gap: 8px;
-<<<<<<< HEAD
   margin-bottom: 18px;
-=======
-  margin-bottom: 28px;
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
 }
 
 .painelaluno {
@@ -569,7 +545,6 @@ header.scrolled {
   color: var(--muted);
 }
 
-<<<<<<< HEAD
 .abertura > .baner {
   grid-column: 2;
   grid-row: 1;
@@ -577,12 +552,6 @@ header.scrolled {
   position: relative;
   min-height: 0;
   height: 100%;
-=======
-#page-scroll > .baner {
-  width: 58%;
-  position: relative;
-  min-height: 100svh;
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
   overflow: hidden;
   display: flex;
   align-items: flex-end;
@@ -617,11 +586,7 @@ header.scrolled {
 }
 
 @media (min-width: 981px) {
-<<<<<<< HEAD
   .abertura > .baner::before {
-=======
-  #page-scroll > .baner::before {
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
     content: "";
     position: absolute;
     top: 0;
@@ -635,7 +600,6 @@ header.scrolled {
 }
 
 .hero-content {
-<<<<<<< HEAD
   grid-column: 1 / -1;
   grid-row: 2;
   position: relative;
@@ -688,137 +652,18 @@ header.scrolled {
   font-size: 14px;
   line-height: 1.45;
   white-space: normal;
-=======
-  --hero-wave:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 0h1168a32 32 0 0 1 32 32v123c-150 40-350 55-600 40S150 200 0 170V0z'/%3E%3C/svg%3E");
-  position: relative;
-  z-index: 3;
-  width: calc(100% - 20px);
-  margin: 0 10px 58px;
-  padding: 12px 28px 34px;
-  background: transparent;
-  color: var(--navy);
-  border: 0;
-  box-shadow: none;
-  isolation: isolate;
-}
-
-.hero-content::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(var(--accent), var(--accent)) left center / 4px 100% no-repeat,
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.98) 0%,
-      rgba(255, 255, 255, 0.92) 55%,
-      rgba(255, 248, 240, 0.94) 100%
-    );
-  -webkit-mask-image: var(--hero-wave);
-  mask-image: var(--hero-wave);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  filter: drop-shadow(0 14px 30px rgba(6, 42, 94, 0.16));
-  animation: hero-wave-soft 5.5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.hero-content::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(
-      120% 80% at 12% 18%,
-      rgba(255, 122, 0, 0.14),
-      transparent 42%
-    ),
-    linear-gradient(
-      110deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.55) 46%,
-      transparent 68%
-    );
-  -webkit-mask-image: var(--hero-wave);
-  mask-image: var(--hero-wave);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  background-size: 100% 100%, 220% 100%;
-  background-position: center, -80% 0;
-  animation: hero-shine 4.8s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes hero-wave-soft {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(3px);
-  }
-}
-
-@keyframes hero-shine {
-  0%,
-  100% {
-    background-position: center, -90% 0;
-    opacity: 0.7;
-  }
-  50% {
-    background-position: center, 130% 0;
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-content::before,
-  .hero-content::after {
-    animation: none;
-  }
-}
-
-.baner h1 {
-  font-size: clamp(22px, 2.4vw, 32px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-  margin: 0 160px 8px 0;
-  color: var(--navy);
-}
-
-.baner p {
-  margin-bottom: 0;
-  font-size: 14px;
-  line-height: 1.45;
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
   color: #3a3a3c;
 }
 
 .hero-content .btn-hero {
-<<<<<<< HEAD
   grid-column: 3;
   justify-self: end;
   align-self: center;
-=======
-  position: absolute;
-  top: 50%;
-  right: 16px;
-  transform: translateY(-50%);
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
 }
 
 .btn-hero {
   display: inline-flex;
   align-items: center;
-<<<<<<< HEAD
   justify-content: center;
   gap: 8px;
   min-height: 44px;
@@ -855,26 +700,6 @@ header.scrolled {
 
 .btn-hero:hover svg {
   transform: translateX(3px);
-=======
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.btn-hero:hover {
-  background: #e56e00;
-}
-
-.hero-content .btn-hero:hover {
-  transform: translateY(calc(-50% - 1px));
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
 }
 
 /* ---------- Títulos de seção ---------- */
@@ -1995,11 +1820,7 @@ header.scrolled {
 .whatsapp-float {
   position: fixed;
   right: 18px;
-<<<<<<< HEAD
   bottom: 92px;
-=======
-  bottom: 18px;
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
   z-index: 8000;
   width: 54px;
   height: 54px;
@@ -2455,7 +2276,6 @@ body:not(.loading) .hero-content { animation-delay: 0.45s; }
 }
 
 @media (max-width: 980px) {
-<<<<<<< HEAD
   #page-scroll > .abertura {
     min-height: 0;
     grid-template-columns: 1fr;
@@ -2485,20 +2305,6 @@ body:not(.loading) .hero-content { animation-delay: 0.45s; }
   .abertura > .hero-content {
     grid-column: 1;
     grid-row: 3;
-=======
-  #page-scroll > .banner-escolar,
-  #page-scroll > .baner {
-    width: 100%;
-    min-height: 0;
-  }
-
-  #page-scroll > .banner-escolar {
-    padding-top: calc(var(--header) + 32px);
-  }
-
-  #page-scroll > .baner {
-    min-height: 70svh;
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
   }
 
   .espaco-slide,
@@ -2615,11 +2421,7 @@ body:not(.loading) .hero-content { animation-delay: 0.45s; }
     scroll-margin-top: calc(var(--header) + 18px - 64px);
   }
 
-<<<<<<< HEAD
   .abertura > .banner-escolar {
-=======
-  #page-scroll > .banner-escolar {
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
     padding-left: 16px;
     padding-right: 16px;
   }
@@ -2659,7 +2461,6 @@ body:not(.loading) .hero-content { animation-delay: 0.45s; }
   }
 
   .hero-content {
-<<<<<<< HEAD
     width: calc(100% - 24px);
     margin: -16px auto 14px;
     padding: 16px 18px;
@@ -2679,21 +2480,6 @@ body:not(.loading) .hero-content { animation-delay: 0.45s; }
     grid-column: 1;
     justify-self: center;
     width: min(100%, 260px);
-=======
-    width: calc(100% - 20px);
-    margin: 0 10px 56px;
-    padding: 12px 16px 34px;
-  }
-
-  .baner h1 {
-    margin-right: 140px;
-  }
-
-  .hero-content .btn-hero {
-    top: 50%;
-    right: 12px;
-    transform: translateY(-50%);
->>>>>>> a728e13143e59de8039c597eea23894583552bb5
   }
 
   .banner-matricula .conteudo,
