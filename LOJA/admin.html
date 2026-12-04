@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administração da loja</title>
+  <link rel="icon" href="logo-colegio.webp" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css?v=20261204listas" />
+</head>
+<body>
+  <header class="admin-topo">
+    <a class="marca" href="loja.html">
+      <img src="logo-colegio.webp" alt="Colégio Progressão" />
+      <span>
+        <strong>Administração</strong>
+        <small>Loja do aluno</small>
+      </span>
+    </a>
+    <a class="link-loja" href="loja.html">Voltar à loja</a>
+  </header>
+
+  <section class="admin-login" id="telaLogin">
+    <form class="admin-card" id="formLogin">
+      <p class="kicker">Acesso restrito</p>
+      <h1>Painel da loja</h1>
+      <p class="nota">Entre para alterar imagens, preços e a disponibilidade dos produtos.</p>
+      <label for="usuario">Usuário</label>
+      <input id="usuario" name="usuario" autocomplete="username" required />
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password" required />
+      <p class="aviso" id="avisoLogin"></p>
+      <button class="btn-azul" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <section class="admin-painel" id="telaPainel" hidden>
+    <aside class="admin-menu">
+      <p class="menu-rotulo">Catálogo</p>
+      <div class="abas-admin" role="tablist">
+        <button type="button" data-aba="livros" aria-selected="true"><i class="fas fa-book" aria-hidden="true"></i><span>Livros</span></button>
+        <button type="button" data-aba="fardamentos"><i class="fas fa-shirt" aria-hidden="true"></i><span>Fardamentos</span></button>
+        <button type="button" data-aba="kits"><i class="fas fa-box-open" aria-hidden="true"></i><span>Kits</span></button>
+        <button type="button" data-aba="listas"><i class="fas fa-file-lines" aria-hidden="true"></i><span>Lista Livraria</span></button>
+      </div>
+      <p class="menu-rotulo">Gestão</p>
+      <div class="abas-admin" role="tablist">
+        <button type="button" data-aba="novo"><i class="fas fa-plus" aria-hidden="true"></i><span>Incluir produto</span></button>
+        <button type="button" data-aba="usuarios"><i class="fas fa-user-plus" aria-hidden="true"></i><span>Usuários</span></button>
+      </div>
+      <div class="menu-rodape">
+        <button type="button" id="btnRestaurar">Restaurar lista original</button>
+        <button type="button" id="btnSair">Sair</button>
+      </div>
+    </aside>
+
+    <div class="admin-conteudo">
+      <header class="conteudo-topo">
+        <p class="kicker" id="abaKicker">Catálogo</p>
+        <h1 id="abaTitulo">Livros</h1>
+        <p class="nota" id="abaNota">Altere nome, preço, imagem ou marque o produto como esgotado.</p>
+        <p class="aviso" id="avisoPainel"></p>
+      </header>
+
+      <div id="listaAdmin" class="lista-admin"></div>
+      <form class="novo-produto" id="formLista" hidden>
+        <h2>Nova lista</h2>
+        <div class="form-grade">
+          <label class="campo-largo" for="listaNome">Nome
+            <input id="listaNome" required />
+          </label>
+          <label for="listaCategoria">Nível
+            <select id="listaCategoria">
+              <option value="infantil">Infantil</option>
+              <option value="fund1">Fundamental I</option>
+              <option value="fund2">Fundamental II</option>
+            </select>
+          </label>
+          <label for="listaPdf">PDF
+            <input id="listaPdf" type="file" accept="application/pdf,.pdf" required />
+          </label>
+        </div>
+        <div class="acoes">
+          <button class="btn-azul" type="submit">Adicionar lista</button>
+        </div>
+      </form>
+
+      <form class="novo-produto" id="formNovo" hidden>
+        <div class="form-grade">
+          <label for="novoTipo">Tipo
+            <select id="novoTipo">
+              <option value="livros">Livro</option>
+              <option value="fardamentos">Fardamento</option>
+              <option value="kits">Kit</option>
+            </select>
+          </label>
+          <label for="novoCategoria">Nível
+            <select id="novoCategoria">
+              <option value="infantil">Infantil</option>
+              <option value="fund1">Fundamental I</option>
+              <option value="fund2">Fundamental II</option>
+              <option value="geral">Geral</option>
+            </select>
+          </label>
+          <label class="campo-largo" for="novoNome">Nome
+            <input id="novoNome" required />
+          </label>
+          <div class="campo-largo" id="campoPrecoLivro">
+            <label for="novoPreco">Preço
+              <input id="novoPreco" inputmode="decimal" placeholder="49,90" />
+            </label>
+          </div>
+          <div class="campo-largo" id="campoPrecos" hidden>
+            <label for="novoPrecos">Preços por tamanho
+              <textarea id="novoPrecos" placeholder="2: 70&#10;4: 70&#10;P: 90"></textarea>
+            </label>
+          </div>
+          <div class="campo-largo" id="campoDescricao" hidden>
+            <label for="novoDescricao">Descrição
+              <input id="novoDescricao" />
+            </label>
+          </div>
+          <label class="campo-largo" for="novaImagem">Imagem
+            <input id="novaImagem" type="file" accept="image/*" />
+          </label>
+        </div>
+        <div class="acoes">
+          <button class="btn-azul" type="submit">Adicionar produto</button>
+        </div>
+      </form>
+
+      <section class="novo-produto" id="painelUsuarios" hidden>
+        <ul id="listaUsuarios" class="lista-usuarios"></ul>
+        <form id="formUsuario">
+          <div class="form-grade">
+            <label class="campo-largo" for="novoUsuario">Novo usuário
+              <input id="novoUsuario" autocomplete="off" required />
+            </label>
+            <label for="novaSenha">Senha
+              <input id="novaSenha" type="password" autocomplete="new-password" required />
+            </label>
+            <label for="confirmaSenha">Confirmar senha
+              <input id="confirmaSenha" type="password" autocomplete="new-password" required />
+            </label>
+          </div>
+          <div class="acoes">
+            <button class="btn-azul" type="submit">Adicionar usuário</button>
+          </div>
+          <p class="aviso" id="avisoUsuario"></p>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <script src="loja.js?v=20261204listas"></script>
+  <script src="admin.js?v=20261204listas"></script>
+</body>
+</html>

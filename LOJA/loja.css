@@ -355,6 +355,7 @@ header::after {
   font-weight: 600;
   font-size: 14px;
   font-family: inherit;
+  text-decoration: none;
   transition: background 0.2s, color 0.2s;
 }
 
@@ -715,11 +716,18 @@ header::after {
   color: var(--accent);
 }
 
+.preco.esgotado {
+  color: #9a3412;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .btn-download,
 .btn-add {
   width: 100%;
   margin: 0;
-  background: var(--accent);
+  background: var(--blue);
   color: #fff;
   padding: 8px 10px;
   border: none;
@@ -736,7 +744,7 @@ header::after {
 
 .btn-download:hover,
 .btn-add:hover {
-  background: #e56e00;
+  background: #005bbf;
   transform: none;
 }
 

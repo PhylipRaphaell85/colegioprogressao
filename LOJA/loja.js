@@ -258,7 +258,7 @@ document.addEventListener('keydown', function(e) {
 //=========================LISTA DE MATERIAIS==========================================
 // ================= LISTAS =================
 
-const listas = [
+let listas = [
   { nome: "Lista Maternal II", categoria: "infantil", sigla: "M2", rotulo: "Maternal II", arquivo: "listas/maternal2.pdf" },
   { nome: "Lista Maternal III", categoria: "infantil", sigla: "M3", rotulo: "Maternal III", arquivo: "listas/maternal3.pdf" },
   { nome: "Lista Infantil I", categoria: "infantil", sigla: "I1", rotulo: "Infantil I", arquivo: "..//pdf/listajardimI.pdf" },
@@ -285,6 +285,7 @@ function marcarFiltroAtivo(seletor, categoria){
 
 function mostrarListas(lista){
   const grid = document.getElementById('gridListas');
+  if(!grid) return;
   grid.innerHTML = '';
 
   if(!lista.length){
@@ -308,7 +309,7 @@ function mostrarListas(lista){
           </div>
         </div>
         <div class="card-corpo">
-          <h3>${item.nome}</h3>
+          <h3>${String(item.nome).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</h3>
           <small>Material escolar em PDF</small>
         </div>
         <div class="card-acoes">
@@ -329,7 +330,7 @@ function filtrarListas(categoria){
 
 // MOSTRAR / ESCONDER FILTROS DE LIVROS E FARDAMENTOS
 
-const livros = {
+let livros = {
 
   // INFANTIL
   maternal2: { nome: " Kit Maternal II", preco: 550, img: "livros/m1.webp", categoria: "infantil" },
@@ -373,8 +374,8 @@ function mostrarLivros(lista){
           <p class="preco">${formatarPreco(item.preco)}</p>
         </div>
         <div class="card-acoes">
-          <input type="number" min="1" value="1" class="qtd" aria-label="Quantidade">
-          <button class="btn-add" type="button" onclick="addLivro(this)">Comprar</button>
+          ${item.esgotado ? '<p class="preco esgotado">Esgotado</p>' : `<input type="number" min="1" value="1" class="qtd" aria-label="Quantidade">
+          <button class="btn-add" type="button" onclick="addLivro(this)">Comprar</button>`}
         </div>
       </div>
     `;
@@ -383,6 +384,7 @@ function mostrarLivros(lista){
 
 // ADICIONAR LIVRO
 function addLivro(botao){
+  if (botao.disabled) return;
 
   const card = botao.closest('.cardlivros');
 
@@ -421,7 +423,7 @@ function filtrarLivros(categoria) {
 
 
 //==================FIM LIVROS==========================================================
-const fardamentos = [
+let fardamentos = [
 
   // ================= INFANTIL =================
   { tipo:'Camisa', img:'fardamento/camisa.JPG', categoria:'infantil',
@@ -528,12 +530,12 @@ function mostrarFardamentos(lista){
           <small>Peça avulsa</small>
         </div>
         <div class="card-acoes">
-          <select data-precos='${JSON.stringify(item.precos)}' onchange="atualizarPreco(this)">
+          ${item.esgotado ? '<p class="preco esgotado">Esgotado</p>' : `<select data-precos='${JSON.stringify(item.precos)}' onchange="atualizarPreco(this)">
             <option value="">Tamanho</option>
             ${opcoes}
           </select>
           <p class="preco">Selecione o tamanho</p>
-          <button class="btn-add" type="button" onclick="addFardamento(this)">Comprar</button>
+          <button class="btn-add" type="button" onclick="addFardamento(this)">Comprar</button>`}
         </div>
       </div>
     `;
@@ -559,6 +561,7 @@ function atualizarPreco(select){
 
 // ================= ADICIONAR =================
 function addFardamento(botao){
+  if (botao.disabled) return;
 
   const card = botao.closest('.cardfardamento');
   const select = card.querySelector('select');
@@ -606,33 +609,34 @@ const totalCarrinhoDiv = document.getElementById('totalCarrinho');
 const contador = document.getElementById('contadorCarrinho');
 const btnCarrinho = document.getElementById('btnCarrinhoTopo');
 
-// ABRIR / FECHAR
-btnCarrinho.onclick = (e)=>{
-  e.stopPropagation(); // 🔥 ESSA LINHA resolve o problema
+if (btnCarrinho && carrinhoDiv) {
+  btnCarrinho.onclick = (e)=>{
+    e.stopPropagation();
 
-  carrinhoDiv.style.display = 
-    carrinhoDiv.style.display === 'flex' ? 'none' : 'flex';
-};
-// FECHAR FORA
-document.addEventListener('click', function(e){
-  if(
-    carrinhoDiv.style.display === 'flex' &&
-    !carrinhoDiv.contains(e.target) &&
-    !btnCarrinho.contains(e.target)
-  ){
-    carrinhoDiv.style.display = 'none';
-  }
-});
+    carrinhoDiv.style.display =
+      carrinhoDiv.style.display === 'flex' ? 'none' : 'flex';
+  };
 
-// ESC
-document.addEventListener('keydown', e=>{
-  if(e.key === "Escape"){
-    carrinhoDiv.style.display = 'none';
-  }
-});
+  document.addEventListener('click', function(e){
+    if(
+      carrinhoDiv.style.display === 'flex' &&
+      !carrinhoDiv.contains(e.target) &&
+      !btnCarrinho.contains(e.target)
+    ){
+      carrinhoDiv.style.display = 'none';
+    }
+  });
+
+  document.addEventListener('keydown', e=>{
+    if(e.key === "Escape"){
+      carrinhoDiv.style.display = 'none';
+    }
+  });
+}
 
 // CONTADOR
 function atualizarContador(){
+  if(!contador) return;
   let total = carrinho.reduce((s,i)=>s+i.qtd,0);
   contador.innerText = total;
 }
@@ -665,6 +669,7 @@ function animarAdicionar(imgElement){
 
 // ATUALIZAR CARRINHO
 function atualizarCarrinho(){
+  if(!itensCarrinhoDiv || !totalCarrinhoDiv) return;
   itensCarrinhoDiv.innerHTML='';
   let total=0;
 
@@ -706,7 +711,7 @@ function formatarPreco(valor){
 }
 
 //==============================Kit Fardamento ====================================================
-const kits = [
+let kits = [
 
   // ================= INFANTIL =================
   {
@@ -919,12 +924,12 @@ function mostrarKits(lista){
         <small class="descricao">${item.descricao}</small>
       </div>
       <div class="card-acoes">
-        <select data-precos='${JSON.stringify(item.precos)}' onchange="atualizarPrecoKit(this)">
+        ${item.esgotado ? '<p class="preco esgotado">Esgotado</p>' : `<select data-precos='${JSON.stringify(item.precos)}' onchange="atualizarPrecoKit(this)">
           <option value="">Tamanho</option>
           ${opcoes}
         </select>
         <p class="preco">Selecione o tamanho</p>
-        <button class="btn-add" type="button" onclick="addKit(this)">Comprar Kit</button>
+        <button class="btn-add" type="button" onclick="addKit(this)">Comprar Kit</button>`}
       </div>
     </div>
     `;
@@ -946,6 +951,7 @@ function atualizarPrecoKit(select){
 }
 
 function addKit(botao){
+  if (botao.disabled) return;
 
   const card = botao.closest('.cardkit');
 
@@ -978,7 +984,8 @@ function addKit(botao){
 }
 
 // ======= WHATSAPP =======
-document.getElementById('btnWhatsCarrinho').onclick = () => {
+const btnWhatsCarrinho = document.getElementById('btnWhatsCarrinho');
+if (btnWhatsCarrinho) btnWhatsCarrinho.onclick = () => {
 
   if(!usuarioLogado()){
     mostrarPopup("Redirecionando para login...");
@@ -1026,7 +1033,8 @@ window.open(url, '_blank');
 
 // ======= CARTÃO =======
 
-document.getElementById('btnCartao').onclick = () => {
+const btnCartao = document.getElementById('btnCartao');
+if (btnCartao) btnCartao.onclick = () => {
   mostrarcartao(`
     Opção indisponível.<br><br>
     <strong style="color:#25D366; font-size:16px;">
@@ -1051,6 +1059,37 @@ document.getElementById('btnCartao').onclick = () => {
 //};
 
 
+const LOJA_CATALOGO = "progressaoLojaCatalogo";
+
+function exportarCatalogo(){
+  return {
+    livros: Object.entries(livros).map(([id, item]) => ({ id, ...item })),
+    fardamentos: fardamentos.map((item, i) => ({ id: item.id || ("f" + i), ...item })),
+    kits: kits.map((item, i) => ({ id: item.id || ("k" + i), ...item })),
+    listas: listas.map((item, i) => ({ id: item.id || ("lista" + i), ...item }))
+  };
+}
+
+function salvarCatalogoLoja(dados){
+  localStorage.setItem(LOJA_CATALOGO, JSON.stringify(dados));
+}
+
+function aplicarCatalogo(){
+  const bruto = localStorage.getItem(LOJA_CATALOGO);
+  if(!bruto) return;
+  let dados;
+  try { dados = JSON.parse(bruto); } catch { return; }
+
+  if(Array.isArray(dados.livros) && dados.livros.length){
+    livros = {};
+    dados.livros.forEach(item => { livros[item.id] = item; });
+  }
+  if(Array.isArray(dados.fardamentos)) fardamentos = dados.fardamentos;
+  if(Array.isArray(dados.kits)) kits = dados.kits;
+  if(Array.isArray(dados.listas) && dados.listas.length) listas = dados.listas;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  mostrarKits(kits);
+  aplicarCatalogo();
+  if(document.getElementById("areaKits")) mostrarKits(kits);
 });
