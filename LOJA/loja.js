@@ -374,8 +374,8 @@ function mostrarLivros(lista){
           <p class="preco">${formatarPreco(item.preco)}</p>
         </div>
         <div class="card-acoes">
-          ${item.esgotado ? '<p class="preco esgotado">Esgotado</p>' : `<input type="number" min="1" value="1" class="qtd" aria-label="Quantidade">
-          <button class="btn-add" type="button" onclick="addLivro(this)">Comprar</button>`}
+          <input type="number" min="1" value="1" class="qtd" aria-label="Quantidade">
+          ${item.esgotado ? '<p class="preco esgotado">Esgotado</p>' : '<button class="btn-add" type="button" onclick="addLivro(this)">Comprar</button>'}
         </div>
       </div>
     `;
@@ -492,6 +492,21 @@ let fardamentos = [
 ];
 
 
+function tamanhoEsgotado(item, tamanho){
+  return Array.isArray(item.esgotadoTamanhos) && item.esgotadoTamanhos.includes(String(tamanho));
+}
+
+function produtoEsgotado(item){
+  if (item.esgotado) return true;
+  const tamanhos = Object.keys(item.precos || {});
+  return tamanhos.length > 0 && tamanhos.every(t => tamanhoEsgotado(item, t));
+}
+
+function opcaoTamanho(item, tamanho){
+  const esgotado = tamanhoEsgotado(item, tamanho);
+  return `<option value="${tamanho}" ${esgotado ? 'disabled' : ''}>${tamanho}${esgotado ? ' – esgotado' : ''}</option>`;
+}
+
 // ================= MOSTRAR =================
 function mostrarFardamentos(lista){
   const grid = document.getElementById('gridFardamentos');
@@ -517,7 +532,7 @@ function mostrarFardamentos(lista){
     tamanhos = [...numeros.map(String), ...letras];
 
     tamanhos.forEach(t => {
-      opcoes += `<option value="${t}">${t}</option>`;
+      opcoes += opcaoTamanho(item, t);
     });
 
     grid.innerHTML += `
@@ -530,12 +545,12 @@ function mostrarFardamentos(lista){
           <small>Peça avulsa</small>
         </div>
         <div class="card-acoes">
-          ${item.esgotado ? '<p class="preco esgotado">Esgotado</p>' : `<select data-precos='${JSON.stringify(item.precos)}' onchange="atualizarPreco(this)">
+          <select data-precos='${JSON.stringify(item.precos)}' onchange="atualizarPreco(this)">
             <option value="">Tamanho</option>
             ${opcoes}
           </select>
           <p class="preco">Selecione o tamanho</p>
-          <button class="btn-add" type="button" onclick="addFardamento(this)">Comprar</button>`}
+          ${produtoEsgotado(item) ? '<p class="preco esgotado">Esgotado</p>' : '<button class="btn-add" type="button" onclick="addFardamento(this)">Comprar</button>'}
         </div>
       </div>
     `;
@@ -909,9 +924,7 @@ function mostrarKits(lista){
 
     let tamanhos = Object.keys(item.precos);
 
-    let opcoes = tamanhos.map(t => 
-      `<option value="${t}">${t}</option>`
-    ).join('');
+    let opcoes = tamanhos.map(t => opcaoTamanho(item, t)).join('');
 
     grid.innerHTML += `
     <div class="cardkit ${item.maisVendido ? 'destaque' : ''}">
@@ -924,12 +937,12 @@ function mostrarKits(lista){
         <small class="descricao">${item.descricao}</small>
       </div>
       <div class="card-acoes">
-        ${item.esgotado ? '<p class="preco esgotado">Esgotado</p>' : `<select data-precos='${JSON.stringify(item.precos)}' onchange="atualizarPrecoKit(this)">
+        <select data-precos='${JSON.stringify(item.precos)}' onchange="atualizarPrecoKit(this)">
           <option value="">Tamanho</option>
           ${opcoes}
         </select>
         <p class="preco">Selecione o tamanho</p>
-        <button class="btn-add" type="button" onclick="addKit(this)">Comprar Kit</button>`}
+        ${produtoEsgotado(item) ? '<p class="preco esgotado">Esgotado</p>' : '<button class="btn-add" type="button" onclick="addKit(this)">Comprar Kit</button>'}
       </div>
     </div>
     `;

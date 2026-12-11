@@ -188,6 +188,14 @@ function renderAdmin(){
     const descricao = abaAtual === "kits"
       ? `<label>Descrição<input data-campo="descricao" value="${esc(item.descricao)}"></label>`
       : "";
+    const esgotados = Array.isArray(item.esgotadoTamanhos) ? item.esgotadoTamanhos : [];
+    const tamanhos = abaAtual === "livros" ? [] : Object.keys(item.precos || {});
+    const porTamanho = tamanhos.length
+      ? `<fieldset class="tamanhos-esgotados">
+          <legend>Tamanhos esgotados</legend>
+          ${tamanhos.map(t => `<label class="check-tamanho"><input data-tamanho-esgotado type="checkbox" value="${esc(t)}" ${esgotados.includes(t) ? "checked" : ""}> ${esc(t)}</label>`).join("")}
+        </fieldset>`
+      : "";
     return `
       <article class="produto-admin ${item.esgotado ? "esgotado" : ""}" data-id="${esc(item.id)}">
         <div class="produto-foto">
@@ -198,7 +206,8 @@ function renderAdmin(){
           ${preco}
           ${descricao}
           <label>Nova imagem<input data-campo="imagem" type="file" accept="image/*"></label>
-          <label class="check"><input data-campo="esgotado" type="checkbox" ${item.esgotado ? "checked" : ""}> Bloquear, produto esgotado</label>
+          ${porTamanho}
+          <label class="check"><input data-campo="esgotado" type="checkbox" ${item.esgotado ? "checked" : ""}> ${tamanhos.length ? "Bloquear todos os tamanhos" : "Bloquear, produto esgotado"}</label>
           <div class="acoes"><button type="button" class="btn-azul" data-acao="salvar">Salvar</button></div>
         </div>
       </article>`;
@@ -283,6 +292,9 @@ listaAdmin.addEventListener("click", async event => {
     item.preco = numeroPreco(card.querySelector("[data-campo='preco']").value);
   } else {
     item.precos = precosDeTexto(card.querySelector("[data-campo='precos']").value);
+    item.esgotadoTamanhos = [...card.querySelectorAll("[data-tamanho-esgotado]:checked")]
+      .map(input => input.value)
+      .filter(t => t in item.precos);
   }
   if (abaAtual === "kits") {
     item.descricao = card.querySelector("[data-campo='descricao']").value.trim();
