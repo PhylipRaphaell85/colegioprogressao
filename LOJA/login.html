@@ -707,7 +707,9 @@ function voltarLoja(){
   window.location.href = "loja.html";
 }
 
-const API_URL = "https://script.google.com/macros/s/AKfycbxJhujz2_krlRSnduyOGzN5m8-SntIVtIg90QPodShBGMGCItcRrZQjBjvXU9HWGPWo/exec";
+const API_URL = (location.port === "8787" || location.hostname === "colegioprogressao.vercel.app")
+  ? "/api/matriculas"
+  : "http://127.0.0.1:8787/api/matriculas";
 
 // 🔥 CONTROLE DE ENVIO
 let carregando = false;
@@ -743,7 +745,7 @@ function login(){
     return;
   }
 
-  fetch(API_URL + "?chave=" + chave)
+  fetch(API_URL + "?chave=" + encodeURIComponent(chave))
   .then(res => res.json())
   .then(data=>{
 
@@ -756,8 +758,16 @@ function login(){
 
       if(data.nomeResp){
         localStorage.setItem("nomeResp", data.nomeResp);
+      } else if(data.nomeAluno){
+        localStorage.setItem("nomeResp", data.nomeAluno);
       }
       window.location.href = "loja.html";
+    }
+    else if(data && data.bloqueado){
+      mostrarPopup(`<span style="color:#062A5E;"><strong>Matrícula bloqueada.</strong></span><br>
+  <span style="color:#ff7a00;">Fale com a secretaria do colégio.</span>
+`);
+      carregando = false;
     }
     else{
 mostrarPopup(`<span style="color:#062A5E;"><strong>Matrícula não localizada.</strong></span><br>
@@ -767,7 +777,7 @@ mostrarPopup(`<span style="color:#062A5E;"><strong>Matrícula não localizada.</
     }
   })
   .catch(()=>{
-    mostrarPopup("Erro ao conectar com servidor");
+    mostrarPopup("Erro ao conectar com servidor. Use o servidor da loja (npm run server).");
     carregando = false;
   });
 }

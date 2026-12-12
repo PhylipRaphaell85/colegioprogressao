@@ -173,6 +173,7 @@ input[type="file"] { padding: 10px; font-size: 13px; font-weight: 500; }
 .admin-login[hidden],
 #formNovo[hidden],
 #formLista[hidden],
+#painelMatriculas[hidden],
 #painelUsuarios[hidden],
 #listaAdmin[hidden],
 #campoPrecoLivro[hidden],
@@ -390,6 +391,34 @@ input[type="file"] { padding: 10px; font-size: 13px; font-weight: 500; }
   color: var(--navy);
   font-weight: 700;
 }
+
+.importar-matriculas {
+  margin: 22px 0 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--linha);
+}
+.importar-matriculas h2 { margin: 0 0 6px; color: var(--navy); font-size: 20px; }
+.importar-matriculas .nota { margin: 0 0 12px; }
+.importar-matriculas label { display: grid; gap: 6px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+
+.lista-matriculas .mat-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.lista-matriculas .mat-info small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.lista-matriculas .mat-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lista-matriculas .status-ok { color: #0f7a45; }
+.lista-matriculas .status-bloq { color: #b42318; }
+.lista-matriculas li.bloqueada { background: #fff6f4; }
 
 @media (max-width: 860px) {
   .admin-painel { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px 12px 40px; }
