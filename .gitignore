@@ -1,0 +1,14 @@
+.vercel
+.env
+.env.local
+node_modules/
+.mysql-data/
+.mysql.sock
+.mysql.pid
+db/export-*.json
+db/lista-google.tsv
+db/import-matriculas.csv
+php/config.php
+hostinger-mysql-colegioprogressao.jpg
+colegioprogressao-hosting.zip
+.env*

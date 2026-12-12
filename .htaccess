@@ -1,0 +1,10 @@
+# Hosting Apache/cPanel/Hostinger: encaminha /api/* para PHP + MySQL.
+# Na Vercel este arquivo é ignorado e as funções Node em /api continuam valendo.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteRule ^api/matriculas/?$ php/matriculas.php [L,QSA]
+  RewriteRule ^api/usuarios/?$ php/usuarios.php [L,QSA]
+</IfModule>

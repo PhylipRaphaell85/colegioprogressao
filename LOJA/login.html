@@ -29,6 +29,18 @@ body{
   grid-template-columns: minmax(340px, 460px) 1fr;
 }
 
+@media (min-width: 861px){
+  body{
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .tela{
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
 .painel-login{
   position: relative;
   z-index: 2;
@@ -55,17 +67,20 @@ body{
   display: flex;
   gap: 10px;
   margin-bottom: 36px;
+  align-items: center;
 }
 
 .fechar-login,
 .voltar-loja{
-  width: 40px;
   height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 0 12px;
+  border-radius: 980px;
   background: #f6f7f9;
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
   color: #062A5E;
   transition: 0.2s;
@@ -104,6 +119,8 @@ h2{
 
 .link{
   margin: 14px 0 0;
+  max-width: 360px;
+  text-align: center;
   font-size: 13px;
   color: #6e6e73;
 }
@@ -194,6 +211,10 @@ h2{
   line-height: 1.35;
 }
 
+.escola-fortes li.linha-unica{
+  white-space: nowrap;
+}
+
 .escola-fortes li::before{
   content: "";
   width: 8px;
@@ -219,6 +240,7 @@ h2{
   height: auto;
   pointer-events: none;
   user-select: none;
+  margin-bottom: -11px;
   filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.42));
   animation: alunas-sobe 5.6s ease-in-out infinite;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
@@ -409,12 +431,35 @@ button:hover{
 
 /* 📱 RESPONSIVO */
 @media (max-width: 860px){
+  html,
+  body{
+    height: 100dvh;
+    max-height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
   .tela{
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-height: 100dvh;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .painel-escola{
+    flex: none;
+    height: auto;
+    overflow: visible;
   }
 
   .painel-login{
-    min-height: 100vh;
+    min-height: 100dvh;
     padding: 28px 22px 40px;
   }
 
@@ -497,8 +542,8 @@ button:hover{
 <div class="tela">
   <section class="painel-login">
     <div class="acoes">
-      <div class="voltar-loja" onclick="voltarLoja()" role="button" aria-label="Voltar para a loja"><i class="fas fa-store"></i></div>
-      <div class="fechar-login" onclick="voltarHome()" role="button" aria-label="Ir para a página inicial"><i class="fas fa-home"></i></div>
+      <div class="voltar-loja" onclick="voltarLoja()" role="button" aria-label="Voltar para a loja"><i class="fas fa-store" aria-hidden="true"></i><span>Voltar para Loja</span></div>
+      <div class="fechar-login" onclick="voltarHome()" role="button" aria-label="Ir para a página inicial"><i class="fas fa-home" aria-hidden="true"></i><span>Voltar para Site</span></div>
     </div>
 
     <div id="loginBox">
@@ -527,7 +572,7 @@ button:hover{
       <ul class="escola-fortes">
         <li>Princípios cristãos</li>
         <li>Educação de qualidade</li>
-        <li>Ambiente de bem-estar</li>
+        <li class="linha-unica">Ambiente de bem-estar</li>
         <li>Respeito</li>
         <li>Responsabilidade</li>
         <li>União</li>
@@ -606,6 +651,7 @@ button:hover{
 </div>
 
 
+<script src="api-config.js?v=20261211portavel"></script>
 <script>
 
 // TROCA DE TELA
@@ -662,7 +708,7 @@ function voltarLoja(){
   window.location.href = "loja.html";
 }
 
-const API_URL = "https://script.google.com/macros/s/AKfycbxJhujz2_krlRSnduyOGzN5m8-SntIVtIg90QPodShBGMGCItcRrZQjBjvXU9HWGPWo/exec";
+const API_URL = (window.PROGRESSAO_API && window.PROGRESSAO_API.matriculas) || "/api/matriculas";
 
 // 🔥 CONTROLE DE ENVIO
 let carregando = false;
@@ -698,7 +744,7 @@ function login(){
     return;
   }
 
-  fetch(API_URL + "?chave=" + chave)
+  fetch(API_URL + "?chave=" + encodeURIComponent(chave))
   .then(res => res.json())
   .then(data=>{
 
@@ -711,8 +757,16 @@ function login(){
 
       if(data.nomeResp){
         localStorage.setItem("nomeResp", data.nomeResp);
+      } else if(data.nomeAluno){
+        localStorage.setItem("nomeResp", data.nomeAluno);
       }
       window.location.href = "loja.html";
+    }
+    else if(data && data.bloqueado){
+      mostrarPopup(`<span style="color:#062A5E;"><strong>Matrícula bloqueada.</strong></span><br>
+  <span style="color:#ff7a00;">Fale com a secretaria do colégio.</span>
+`);
+      carregando = false;
     }
     else{
 mostrarPopup(`<span style="color:#062A5E;"><strong>Matrícula não localizada.</strong></span><br>
@@ -722,7 +776,7 @@ mostrarPopup(`<span style="color:#062A5E;"><strong>Matrícula não localizada.</
     }
   })
   .catch(()=>{
-    mostrarPopup("Erro ao conectar com servidor");
+    mostrarPopup("Erro ao conectar com servidor. Use o servidor da loja (npm run server).");
     carregando = false;
   });
 }

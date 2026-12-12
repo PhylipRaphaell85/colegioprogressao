@@ -1,6 +1,11 @@
 const SESSAO_ADMIN = "lojaAdmin";
+const SESSAO_AUTH = "lojaAdminAuth";
 const USUARIOS_KEY = "progressaoLojaUsuarios";
+const API_USUARIOS = (window.PROGRESSAO_API && window.PROGRESSAO_API.usuarios) || "/api/usuarios";
+const API_MATRICULAS = (window.PROGRESSAO_API && window.PROGRESSAO_API.matriculas) || "/api/matriculas";
 let abaAtual = "livros";
+let usuariosCache = null;
+let matriculasCache = [];
 
 const telaLogin = document.getElementById("telaLogin");
 const telaPainel = document.getElementById("telaPainel");
@@ -99,27 +104,68 @@ function atualizarCamposNovo(){
   document.getElementById("campoDescricao").hidden = tipo !== "kits";
 }
 
-function lerUsuarios(){
+function authHeaders(){
   try {
-    const lista = JSON.parse(localStorage.getItem(USUARIOS_KEY) || "[]");
-    return Array.isArray(lista) ? lista : [];
+    const auth = JSON.parse(sessionStorage.getItem(SESSAO_AUTH) || "null");
+    if (!auth?.usuario) return {};
+    return {
+      "X-Admin-User": auth.usuario,
+      "X-Admin-Pass": auth.senha || ""
+    };
   } catch {
-    return [];
+    return {};
   }
 }
 
-function salvarUsuarios(lista){
-  localStorage.setItem(USUARIOS_KEY, JSON.stringify(lista));
+function cacheLocalUsuarios(lista){
+  usuariosCache = Array.isArray(lista) ? lista : [];
+  try {
+    localStorage.setItem(USUARIOS_KEY, JSON.stringify(usuariosCache));
+  } catch {}
 }
 
-function credencialValida(usuario, senha){
+function lerUsuariosLocal(){
+  if (Array.isArray(usuariosCache)) return usuariosCache;
+  try {
+    const lista = JSON.parse(localStorage.getItem(USUARIOS_KEY) || "[]");
+    usuariosCache = Array.isArray(lista) ? lista : [];
+  } catch {
+    usuariosCache = [];
+  }
+  return usuariosCache;
+}
+
+async function carregarUsuarios(){
+  try {
+    const resp = await fetch(API_USUARIOS, { cache: "no-store" });
+    if (!resp.ok) throw new Error("api");
+    const dados = await resp.json();
+    cacheLocalUsuarios(dados.usuarios || []);
+    return usuariosCache;
+  } catch {
+    return lerUsuariosLocal();
+  }
+}
+
+async function credencialValida(usuario, senha){
+  try {
+    const resp = await fetch(API_USUARIOS, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ acao: "login", usuario, senha })
+    });
+    const dados = await resp.json().catch(() => ({ ok: false }));
+    if (resp.ok && dados.ok) return true;
+    if (resp.status === 401) return false;
+  } catch {
+    /* fallback local */
+  }
   if (usuario === "admin" && senha === "master") return true;
-  return lerUsuarios().some(item => item.usuario === usuario && item.senha === senha);
+  return lerUsuariosLocal().some(item => item.usuario === usuario && item.senha === senha);
 }
 
-function renderUsuarios(){
-  const lista = lerUsuarios();
-  const extras = lista.map(item => `
+function renderUsuarios(lista){
+  const extras = (lista || lerUsuariosLocal()).map(item => `
     <li>
       <strong>${esc(item.usuario)}</strong>
       <button type="button" class="btn-claro" data-remover-usuario="${esc(item.usuario)}">Remover</button>
@@ -129,13 +175,19 @@ function renderUsuarios(){
     ${extras}`;
 }
 
+async function atualizarListaUsuarios(){
+  const lista = await carregarUsuarios();
+  renderUsuarios(lista);
+}
+
 const titulos = {
   livros: ["Catálogo", "Livros", "Altere nome, preço, imagem ou marque o produto como esgotado."],
   fardamentos: ["Catálogo", "Fardamentos", "Os preços seguem o tamanho, um por linha."],
   kits: ["Catálogo", "Kits", "Ajuste a descrição, os tamanhos e a imagem de cada kit."],
   listas: ["Catálogo", "Lista Livraria", "Troque o PDF que o responsável baixa em cada série."],
   novo: ["Gestão", "Incluir produto", "O produto entra na loja deste navegador assim que for salvo."],
-  usuarios: ["Gestão", "Usuários", "O acesso principal continua com o usuário admin."]
+  matriculas: ["Gestão", "Matrículas", "Cadastre alunos e libere ou bloqueie o login na loja."],
+  usuarios: ["Gestão", "Usuários", ""]
 };
 
 function renderAdmin(){
@@ -148,9 +200,11 @@ function renderAdmin(){
   listaAdmin.hidden = !catalogo;
   document.getElementById("formNovo").hidden = abaAtual !== "novo";
   document.getElementById("formLista").hidden = abaAtual !== "listas";
+  document.getElementById("painelMatriculas").hidden = abaAtual !== "matriculas";
   document.getElementById("painelUsuarios").hidden = abaAtual !== "usuarios";
   if (abaAtual === "novo") atualizarCamposNovo();
-  if (abaAtual === "usuarios") renderUsuarios();
+  if (abaAtual === "matriculas") atualizarListaMatriculas();
+  if (abaAtual === "usuarios") atualizarListaUsuarios();
   if (!catalogo) return;
 
   const dados = catalogoAtual();
@@ -188,6 +242,14 @@ function renderAdmin(){
     const descricao = abaAtual === "kits"
       ? `<label>Descrição<input data-campo="descricao" value="${esc(item.descricao)}"></label>`
       : "";
+    const esgotados = Array.isArray(item.esgotadoTamanhos) ? item.esgotadoTamanhos : [];
+    const tamanhos = abaAtual === "livros" ? [] : Object.keys(item.precos || {});
+    const porTamanho = tamanhos.length
+      ? `<fieldset class="tamanhos-esgotados">
+          <legend>Tamanhos esgotados</legend>
+          ${tamanhos.map(t => `<label class="check-tamanho"><input data-tamanho-esgotado type="checkbox" value="${esc(t)}" ${esgotados.includes(t) ? "checked" : ""}> ${esc(t)}</label>`).join("")}
+        </fieldset>`
+      : "";
     return `
       <article class="produto-admin ${item.esgotado ? "esgotado" : ""}" data-id="${esc(item.id)}">
         <div class="produto-foto">
@@ -198,24 +260,28 @@ function renderAdmin(){
           ${preco}
           ${descricao}
           <label>Nova imagem<input data-campo="imagem" type="file" accept="image/*"></label>
-          <label class="check"><input data-campo="esgotado" type="checkbox" ${item.esgotado ? "checked" : ""}> Bloquear, produto esgotado</label>
+          ${porTamanho}
+          <label class="check"><input data-campo="esgotado" type="checkbox" ${item.esgotado ? "checked" : ""}> ${tamanhos.length ? "Bloquear todos os tamanhos" : "Bloquear, produto esgotado"}</label>
           <div class="acoes"><button type="button" class="btn-azul" data-acao="salvar">Salvar</button></div>
         </div>
       </article>`;
   }).join("");
 }
 
-document.getElementById("formLogin").addEventListener("submit", event => {
+document.getElementById("formLogin").addEventListener("submit", async event => {
   event.preventDefault();
   const usuario = document.getElementById("usuario").value.trim();
   const senha = document.getElementById("senha").value;
-  if (credencialValida(usuario, senha)) {
+  const aviso = document.getElementById("avisoLogin");
+  mostrarAviso(aviso, "Verificando...", true);
+  if (await credencialValida(usuario, senha)) {
     sessionStorage.setItem(SESSAO_ADMIN, "1");
-    mostrarAviso(document.getElementById("avisoLogin"), "", true);
+    sessionStorage.setItem(SESSAO_AUTH, JSON.stringify({ usuario, senha }));
+    mostrarAviso(aviso, "", true);
     mostrarPainel(true);
     return;
   }
-  mostrarAviso(document.getElementById("avisoLogin"), "Usuário ou senha incorretos.", false);
+  mostrarAviso(aviso, "Usuário ou senha incorretos.", false);
 });
 
 document.querySelectorAll("[data-aba]").forEach(botao => {
@@ -230,8 +296,57 @@ document.querySelectorAll("[data-aba]").forEach(botao => {
 
 document.getElementById("btnSair").addEventListener("click", () => {
   sessionStorage.removeItem(SESSAO_ADMIN);
+  sessionStorage.removeItem(SESSAO_AUTH);
   mostrarPainel(false);
 });
+
+function renderMatriculas(lista){
+  const itens = lista || matriculasCache;
+  document.getElementById("listaMatriculas").innerHTML = itens.length
+    ? itens.map(item => `
+      <li class="${item.ativo ? "" : "bloqueada"}">
+        <div class="mat-info">
+          <strong>${esc(item.nome_aluno || "Sem nome")}</strong>
+          <small>Matrícula ${esc(item.matricula)}${item.nome_resp ? " · " + esc(item.nome_resp) : ""}</small>
+          <span class="${item.ativo ? "status-ok" : "status-bloq"}">${item.ativo ? "Liberada" : "Bloqueada"}</span>
+        </div>
+        <div class="mat-acoes">
+          <button type="button" class="btn-claro" data-toggle-matricula="${esc(item.matricula)}" data-ativo="${item.ativo ? "0" : "1"}">${item.ativo ? "Bloquear" : "Liberar"}</button>
+          <button type="button" class="btn-claro" data-remover-matricula="${esc(item.matricula)}">Remover</button>
+        </div>
+      </li>`).join("")
+    : `<li><strong>Nenhuma matrícula</strong><span>Cadastre a primeira acima.</span></li>`;
+}
+
+async function atualizarListaMatriculas(){
+  const aviso = document.getElementById("avisoMatricula");
+  if (!Object.keys(authHeaders()).length) {
+    matriculasCache = [];
+    renderMatriculas([]);
+    mostrarAviso(aviso, "Faça login de novo para carregar as matrículas.", false);
+    return;
+  }
+  try {
+    const resp = await fetch(API_MATRICULAS, {
+      cache: "no-store",
+      headers: authHeaders()
+    });
+    if (resp.status === 401) {
+      matriculasCache = [];
+      renderMatriculas([]);
+      mostrarAviso(aviso, "Faça login de novo para carregar as matrículas.", false);
+      return;
+    }
+    if (!resp.ok) throw new Error("api");
+    const dados = await resp.json();
+    matriculasCache = dados.matriculas || [];
+    mostrarAviso(aviso, matriculasCache.length ? "" : "Nenhuma matrícula cadastrada.", true);
+  } catch {
+    matriculasCache = [];
+    mostrarAviso(aviso, "Não foi possível carregar. Confirme se o servidor está em http://127.0.0.1:8787 (npm run server).", false);
+  }
+  renderMatriculas(matriculasCache);
+}
 
 document.getElementById("btnRestaurar").addEventListener("click", () => {
   localStorage.removeItem("progressaoLojaCatalogo");
@@ -283,6 +398,9 @@ listaAdmin.addEventListener("click", async event => {
     item.preco = numeroPreco(card.querySelector("[data-campo='preco']").value);
   } else {
     item.precos = precosDeTexto(card.querySelector("[data-campo='precos']").value);
+    item.esgotadoTamanhos = [...card.querySelectorAll("[data-tamanho-esgotado]:checked")]
+      .map(input => input.value)
+      .filter(t => t in item.precos);
   }
   if (abaAtual === "kits") {
     item.descricao = card.querySelector("[data-campo='descricao']").value.trim();
@@ -354,38 +472,188 @@ document.getElementById("formNovo").addEventListener("submit", async event => {
   mostrarAviso(avisoPainel, "Produto incluído na loja deste navegador.", true);
 });
 
-document.getElementById("formUsuario").addEventListener("submit", event => {
+document.getElementById("formMatricula").addEventListener("submit", async event => {
+  event.preventDefault();
+  const aviso = document.getElementById("avisoMatricula");
+  const payload = {
+    matricula: document.getElementById("matMatricula").value.trim(),
+    nome_aluno: document.getElementById("matNomeAluno").value.trim(),
+    nome_resp: document.getElementById("matNomeResp").value.trim(),
+    cpf_resp: document.getElementById("matCpf").value.trim(),
+    tel_resp: document.getElementById("matTel").value.trim(),
+    ativo: document.getElementById("matAtivo").checked ? 1 : 0
+  };
+
+  mostrarAviso(aviso, "Salvando no MySQL...", true);
+  try {
+    const resp = await fetch(API_MATRICULAS, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...authHeaders()
+      },
+      body: JSON.stringify(payload)
+    });
+    const dados = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      mostrarAviso(aviso, dados.erro || "Não foi possível salvar a matrícula.", false);
+      return;
+    }
+    event.target.reset();
+    document.getElementById("matAtivo").checked = true;
+    mostrarAviso(aviso, "Matrícula salva. O aluno já pode usar o login da loja se estiver liberado.", true);
+    await atualizarListaMatriculas();
+  } catch {
+    mostrarAviso(aviso, "Não foi possível conectar ao MySQL. Rode npm run server.", false);
+  }
+});
+
+document.getElementById("btnImportarMatriculas").addEventListener("click", async () => {
+  const aviso = document.getElementById("avisoMatricula");
+  const arquivo = document.getElementById("arquivoMatriculas").files?.[0];
+  if (!arquivo) {
+    mostrarAviso(aviso, "Escolha o arquivo CSV da planilha.", false);
+    return;
+  }
+  mostrarAviso(aviso, "Importando...", true);
+  try {
+    const csv = await arquivo.text();
+    const resp = await fetch(API_MATRICULAS, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...authHeaders()
+      },
+      body: JSON.stringify({ acao: "importar", csv })
+    });
+    const dados = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      mostrarAviso(aviso, dados.erro || "Não foi possível importar.", false);
+      return;
+    }
+    document.getElementById("arquivoMatriculas").value = "";
+    mostrarAviso(
+      aviso,
+      `Importado: ${dados.criados || 0} novos, ${dados.atualizados || 0} atualizados` +
+        (dados.ignorados ? `, ${dados.ignorados} ignorados` : "") + ".",
+      true
+    );
+    await atualizarListaMatriculas();
+  } catch {
+    mostrarAviso(aviso, "Não foi possível conectar ao servidor. Rode npm run server.", false);
+  }
+});
+
+document.getElementById("painelMatriculas").addEventListener("click", async event => {
+  const aviso = document.getElementById("avisoMatricula");
+  const toggle = event.target.closest("[data-toggle-matricula]");
+  const remover = event.target.closest("[data-remover-matricula]");
+
+  if (toggle) {
+    const matricula = toggle.dataset.toggleMatricula;
+    const ativo = Number(toggle.dataset.ativo);
+    try {
+      const resp = await fetch(API_MATRICULAS, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          ...authHeaders()
+        },
+        body: JSON.stringify({ matricula, ativo })
+      });
+      const dados = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        mostrarAviso(aviso, dados.erro || "Não foi possível atualizar.", false);
+        return;
+      }
+      mostrarAviso(aviso, ativo ? "Matrícula liberada." : "Matrícula bloqueada.", true);
+      await atualizarListaMatriculas();
+    } catch {
+      mostrarAviso(aviso, "Não foi possível conectar ao MySQL. Rode npm run server.", false);
+    }
+    return;
+  }
+
+  if (!remover) return;
+  const matricula = remover.dataset.removerMatricula;
+  try {
+    const resp = await fetch(API_MATRICULAS + "?matricula=" + encodeURIComponent(matricula), {
+      method: "DELETE",
+      headers: authHeaders()
+    });
+    const dados = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      mostrarAviso(aviso, dados.erro || "Não foi possível remover.", false);
+      return;
+    }
+    mostrarAviso(aviso, "Matrícula removida.", true);
+    await atualizarListaMatriculas();
+  } catch {
+    mostrarAviso(aviso, "Não foi possível conectar ao MySQL. Rode npm run server.", false);
+  }
+});
+
+document.getElementById("formUsuario").addEventListener("submit", async event => {
   event.preventDefault();
   const aviso = document.getElementById("avisoUsuario");
   const usuario = document.getElementById("novoUsuario").value.trim();
   const senha = document.getElementById("novaSenha").value;
   const confirma = document.getElementById("confirmaSenha").value;
-  const lista = lerUsuarios();
 
   if (senha !== confirma) {
     mostrarAviso(aviso, "As senhas não conferem.", false);
     return;
   }
-  if (usuario.toLowerCase() === "admin" || lista.some(item => item.usuario.toLowerCase() === usuario.toLowerCase())) {
+  if (usuario.toLowerCase() === "admin") {
     mostrarAviso(aviso, "Esse usuário já existe.", false);
     return;
   }
 
-  lista.push({ usuario, senha });
-  salvarUsuarios(lista);
-  event.target.reset();
-  mostrarAviso(aviso, "Usuário adicionado. Ele já pode entrar neste navegador.", true);
-  renderUsuarios();
+  mostrarAviso(aviso, "Salvando no MySQL...", true);
+  try {
+    const resp = await fetch(API_USUARIOS, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...authHeaders()
+      },
+      body: JSON.stringify({ usuario, senha })
+    });
+    const dados = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      mostrarAviso(aviso, dados.erro || "Não foi possível salvar no banco.", false);
+      return;
+    }
+    event.target.reset();
+    mostrarAviso(aviso, "Usuário salvo no MySQL. Ele permanece depois de fechar o navegador.", true);
+    await atualizarListaUsuarios();
+  } catch {
+    mostrarAviso(aviso, "Não foi possível conectar ao MySQL. Rode npm run server.", false);
+  }
 });
 
-document.getElementById("painelUsuarios").addEventListener("click", event => {
+document.getElementById("painelUsuarios").addEventListener("click", async event => {
   const botao = event.target.closest("[data-remover-usuario]");
   if (!botao) return;
   const usuario = botao.dataset.removerUsuario;
-  salvarUsuarios(lerUsuarios().filter(item => item.usuario !== usuario));
-  mostrarAviso(document.getElementById("avisoUsuario"), "Usuário removido.", true);
-  renderUsuarios();
+  const aviso = document.getElementById("avisoUsuario");
+  try {
+    const resp = await fetch(API_USUARIOS + "?usuario=" + encodeURIComponent(usuario), {
+      method: "DELETE",
+      headers: authHeaders()
+    });
+    const dados = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      mostrarAviso(aviso, dados.erro || "Não foi possível remover.", false);
+      return;
+    }
+    mostrarAviso(aviso, "Usuário removido do MySQL.", true);
+    await atualizarListaUsuarios();
+  } catch {
+    mostrarAviso(aviso, "Não foi possível conectar ao MySQL. Rode npm run server.", false);
+  }
 });
 
 aplicarCatalogo();
 mostrarPainel(adminLogado());
+if (adminLogado()) carregarUsuarios();

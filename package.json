@@ -1,0 +1,16 @@
+{
+  "name": "colegioprogressao",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:schema": "mysql -u root < db/schema.sql",
+    "db:import": "node scripts/import-matriculas.js",
+    "server": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.14.0"
+  }
+}

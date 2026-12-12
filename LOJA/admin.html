@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="admin.css?v=20261204listas" />
+  <link rel="stylesheet" href="admin.css?v=20261211import" />
 </head>
 <body>
   <header class="admin-topo">
@@ -49,6 +49,7 @@
       <p class="menu-rotulo">Gestão</p>
       <div class="abas-admin" role="tablist">
         <button type="button" data-aba="novo"><i class="fas fa-plus" aria-hidden="true"></i><span>Incluir produto</span></button>
+        <button type="button" data-aba="matriculas"><i class="fas fa-id-card" aria-hidden="true"></i><span>Matrículas</span></button>
         <button type="button" data-aba="usuarios"><i class="fas fa-user-plus" aria-hidden="true"></i><span>Usuários</span></button>
       </div>
       <div class="menu-rodape">
@@ -132,6 +133,47 @@
         </div>
       </form>
 
+      <section class="novo-produto" id="painelMatriculas" hidden>
+        <form id="formMatricula">
+          <h2>Cadastrar matrícula</h2>
+          <div class="form-grade">
+            <label for="matMatricula">Matrícula
+              <input id="matMatricula" autocomplete="off" required />
+            </label>
+            <label for="matNomeAluno">Nome do aluno
+              <input id="matNomeAluno" required />
+            </label>
+            <label for="matNomeResp">Nome do responsável
+              <input id="matNomeResp" />
+            </label>
+            <label for="matCpf">CPF do responsável
+              <input id="matCpf" inputmode="numeric" />
+            </label>
+            <label for="matTel">Telefone
+              <input id="matTel" inputmode="tel" />
+            </label>
+            <label class="check campo-largo" for="matAtivo">
+              <input id="matAtivo" type="checkbox" checked /> Liberar login na loja
+            </label>
+          </div>
+          <div class="acoes">
+            <button class="btn-azul" type="submit">Salvar matrícula</button>
+          </div>
+          <p class="aviso" id="avisoMatricula"></p>
+        </form>
+        <div class="importar-matriculas">
+          <h2>Importar da planilha</h2>
+          <p class="nota">Baixe a planilha do Google em CSV e envie o arquivo aqui.</p>
+          <label for="arquivoMatriculas">Arquivo CSV
+            <input id="arquivoMatriculas" type="file" accept=".csv,text/csv" />
+          </label>
+          <div class="acoes">
+            <button class="btn-azul" type="button" id="btnImportarMatriculas">Importar matrículas</button>
+          </div>
+        </div>
+        <ul id="listaMatriculas" class="lista-usuarios lista-matriculas"></ul>
+      </section>
+
       <section class="novo-produto" id="painelUsuarios" hidden>
         <ul id="listaUsuarios" class="lista-usuarios"></ul>
         <form id="formUsuario">
@@ -155,7 +197,8 @@
     </div>
   </section>
 
-  <script src="loja.js?v=20261204listas"></script>
-  <script src="admin.js?v=20261204listas"></script>
+  <script src="api-config.js?v=20261211portavel"></script>
+  <script src="loja.js?v=20261211tamanhos"></script>
+  <script src="admin.js?v=20261211portavel"></script>
 </body>
 </html>
