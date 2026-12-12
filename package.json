@@ -9,7 +9,10 @@
     "dev": "node server.js"
   },
   "dependencies": {
+<<<<<<< HEAD
     "@vercel/blob": "^2.9.0",
+=======
+>>>>>>> 8f157647a975ec66d15ab721b118cfb71547e252
     "dotenv": "^16.4.7",
     "mysql2": "^3.14.0"
   }

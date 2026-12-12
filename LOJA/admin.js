@@ -1,8 +1,16 @@
 const SESSAO_ADMIN = "lojaAdmin";
 const SESSAO_AUTH = "lojaAdminAuth";
 const USUARIOS_KEY = "progressaoLojaUsuarios";
+<<<<<<< HEAD
 const API_USUARIOS = (window.PROGRESSAO_API && window.PROGRESSAO_API.usuarios) || "/api/usuarios";
 const API_MATRICULAS = (window.PROGRESSAO_API && window.PROGRESSAO_API.matriculas) || "/api/matriculas";
+=======
+const API_BASE = (location.port === "8787" || location.hostname === "colegioprogressao.vercel.app")
+  ? ""
+  : "http://127.0.0.1:8787";
+const API_USUARIOS = API_BASE + "/api/usuarios";
+const API_MATRICULAS = API_BASE + "/api/matriculas";
+>>>>>>> 8f157647a975ec66d15ab721b118cfb71547e252
 let abaAtual = "livros";
 let usuariosCache = null;
 let matriculasCache = [];

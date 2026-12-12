@@ -708,7 +708,13 @@ function voltarLoja(){
   window.location.href = "loja.html";
 }
 
+<<<<<<< HEAD
 const API_URL = (window.PROGRESSAO_API && window.PROGRESSAO_API.matriculas) || "/api/matriculas";
+=======
+const API_URL = (location.port === "8787" || location.hostname === "colegioprogressao.vercel.app")
+  ? "/api/matriculas"
+  : "http://127.0.0.1:8787/api/matriculas";
+>>>>>>> 8f157647a975ec66d15ab721b118cfb71547e252
 
 // 🔥 CONTROLE DE ENVIO
 let carregando = false;
